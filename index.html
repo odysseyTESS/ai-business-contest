@@ -144,6 +144,20 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offse
 .panel time,.panel dt{flex:none;width:135px}
 .flow .day{margin-bottom:96px}
 .flow .day:last-child{margin-bottom:0}
+/* 参加者の声：前回アンケートの数字3つ＋そのままの言葉 */
+.voice{background:var(--pale)}
+.voice .hd p{color:var(--orange-d)}
+.voice .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+.voice .nums div{background:#fff;border-radius:16px;padding:24px 20px 26px;text-align:center}
+.voice .nums b{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;color:var(--orange);font-size:24px;line-height:1.2}
+.voice .nums b i{font-style:normal;font-size:64px}
+.voice .nums span{display:block;margin-top:8px;font-size:18px;line-height:1.5}
+.voice .quotes{columns:2;column-gap:16px}
+.voice blockquote{break-inside:avoid;background:#fff;border-radius:15px;padding:22px 26px 22px 64px;margin-bottom:16px;position:relative;font-size:20px;line-height:1.6}
+.voice blockquote::before{content:"“";position:absolute;left:18px;top:6px;font-family:"Dela Gothic One",sans-serif;font-size:56px;line-height:1;color:var(--yellow)}
+.voice blockquote.big{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;font-size:30px;line-height:1.5;color:var(--orange)}
+.voice .cap{margin-top:8px;font-weight:500;font-size:16px}
+
 /* 開催概要：白地に、うすい色の大きな箱（角丸16・影 4px 5px 20px）。1行69px、項目名200px＋内容（WING の OFFER DETAIL と同じ） */
 .info .card{background:var(--pale);border-radius:16px;box-shadow:4px 5px 20px rgba(0,0,0,.2);padding:24px 48px}
 .info .card div{display:flex;align-items:center;min-height:69px;padding:14px 21px;border-bottom:1px solid var(--ink);font-size:20px;line-height:1.5}
@@ -262,6 +276,13 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
   .sup .lead{font-size:16px;letter-spacing:.04em;line-height:1.7;margin-top:-8px}
   .past .grid{grid-template-columns:1fr 1fr;gap:10px}
   .dot{font-size:20px}
+  .voice .nums{grid-template-columns:1fr;gap:10px;margin-bottom:28px}
+  .voice .nums div{padding:16px 16px 18px}
+  .voice .nums b i{font-size:48px}
+  .voice .quotes{columns:1}
+  .voice blockquote{font-size:17px;padding:18px 18px 18px 52px}
+  .voice blockquote::before{left:12px;font-size:44px}
+  .voice blockquote.big{font-size:20px}
   .flow .day{margin-bottom:48px}
   .panel{padding:16px 12px;gap:10px}
   .panel>*{font-size:16px;padding:12px 16px;min-height:50px}
@@ -386,6 +407,26 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
       <img src="assets/p4.jpg" alt="机を囲んで話す参加者" loading="lazy" width="900" height="675">
     </div>
     <p class="cap">今回は、アプリを作ったあと、売り方まで考えます。</p>
+  </div>
+</section>
+
+<section class="voice" id="voice">
+  <div class="wrap">
+    <div class="hd"><h2>前回の参加者の声</h2><p>「AIビギナーズコンテスト」参加後アンケートから</p></div>
+    <div class="nums">
+      <div><b><i>9</i>／10名</b><span>満足度が5段階で4以上</span></div>
+      <div><b><i>8</i>／10名</b><span>AIを使って、アプリや作品を形にできた</span></div>
+      <div><b><i>10</i>／10名</b><span>参加費3,000円は「ちょうどよかった」</span></div>
+    </div>
+    <div class="quotes">
+      <blockquote class="big">アプリまじで作れるのかよ</blockquote>
+      <blockquote>AIを使って上手でなくても実際に何か物を作れるイベント</blockquote>
+      <blockquote>メンターとの相談がとてもよかった</blockquote>
+      <blockquote class="big">楽しみながら自信を持てる</blockquote>
+      <blockquote>未経験初心者がアイデアから形にする、そしてそれの価値プレゼン</blockquote>
+      <blockquote>周りの人がクオリティの高いアプリを開発していたこと。</blockquote>
+    </div>
+    <p class="cap">2026年10月の「AIビギナーズコンテスト」参加後アンケート（回答10名。運営にかかわった2名を含みます）から、回答の言葉をそのまま載せています。</p>
   </div>
 </section>
 
