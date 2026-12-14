@@ -52,6 +52,22 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offse
 .nav .link::before{content:"";border-left:7px solid var(--orange);border-top:5px solid transparent;border-bottom:5px solid transparent}
 .nav .btn{min-width:208px;min-height:56px;border-width:0;padding:10px 16px}
 .nav .btn.wait{border-width:2px}
+/* 三本線のボタンと、開くメニュー */
+.burger{width:56px;height:56px;flex:none;display:grid;place-items:center;padding:0;background:#fff;border:2px solid var(--ink);border-radius:15px;cursor:pointer}
+.burger:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.burger i{display:block;position:relative;width:24px;height:2px;background:var(--ink);transition:background-color .2s}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:24px;height:2px;background:var(--ink);transition:transform .25s}
+.burger i::before{top:-8px}.burger i::after{top:8px}
+.burger[aria-expanded="true"] i{background:transparent}
+.burger[aria-expanded="true"] i::before{transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded="true"] i::after{transform:translateY(-8px) rotate(-45deg)}
+.menu{position:absolute;top:calc(100% - 10px);right:34px;width:360px;max-height:calc(100vh - 110px);overflow:auto;background:#fff;border-radius:15px;box-shadow:0 0 10px rgba(0,0,0,.25);padding:8px 24px;opacity:0;visibility:hidden;transform:scale(.96);transform-origin:top right;transition:opacity .2s,transform .2s,visibility .2s}
+.menu.open{opacity:1;visibility:visible;transform:none}
+.menu ul{list-style:none}
+.menu li+li{border-top:1px solid rgba(42,26,18,.18)}
+.menu a{display:flex;align-items:center;gap:10px;min-height:52px;font-size:18px;font-weight:700;text-decoration:none}
+.menu a::before{content:"";border-left:7px solid var(--orange);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.menu a:hover{color:var(--orange-d)}
 
 /* 最初の画面：高さ684、写真に黒40%（WING と同じ） */
 .fv{position:relative;min-height:684px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:48px 24px}
@@ -236,6 +252,10 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
+@media (max-width:1200px){
+  .nav .link{display:none}
+}
+
 @media (max-width:900px){
   body{font-size:16px}
   html{scroll-padding-top:76px}
@@ -247,6 +267,9 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
   .logo{font-size:24px}.logo small{display:none}
   .nav .link,.nav .btn.dark{display:none}
   .nav .btn{min-width:0;min-height:44px;font-size:16px;letter-spacing:.04em;padding:8px 14px}
+  .nav{gap:10px}
+  .burger{width:44px;height:44px;border-radius:12px}
+  .menu{top:100%;left:0;right:0;width:auto;max-height:calc(100vh - 64px);border-radius:0 0 15px 15px;transform:translateY(-8px);transform-origin:top center}
   .btn{min-width:0;width:100%;max-width:320px}
   .fv{min-height:600px}
   .fv .who{font-size:16px}
@@ -315,7 +338,23 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
       <a class="link" href="#faq">よくある質問</a>
       <a class="btn js-cta" href="#apply">申し込む</a>
       <a class="btn dark" href="#info">開催概要</a>
+      <button class="burger" id="burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="menu"><i></i></button>
     </nav>
+  </div>
+  <div class="menu" id="menu">
+    <ul>
+      <li><a href="#about">どんなイベント？</a></li>
+      <li><a href="#feat">3つの特徴</a></li>
+      <li><a href="#incl">参加費に含まれるもの</a></li>
+      <li><a href="#support">メンターと審査</a></li>
+      <li><a href="#past">前回のようす</a></li>
+      <li><a href="#voice">前回の参加者の声</a></li>
+      <li><a href="#info">開催概要</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+      <li><a href="#sns">公式SNS</a></li>
+      <li><a href="#flow">2日間の流れ</a></li>
+      <li><a href="#apply">申し込み</a></li>
+    </ul>
   </div>
 </header>
 
@@ -579,6 +618,17 @@ if (FORM_URL) {
 const head = document.getElementById("head");
 const onScroll = () => head.classList.toggle("on", window.scrollY > 40);
 onScroll(); addEventListener("scroll", onScroll, { passive: true });
+// 三本線のボタン：押すとメニューが開く。項目・外側・Esc で閉じる
+const burger = document.getElementById("burger"), menu = document.getElementById("menu");
+const setMenu = open => {
+  menu.classList.toggle("open", open);
+  burger.setAttribute("aria-expanded", open);
+  burger.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+};
+burger.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+menu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("click", e => { if (!e.target.closest("#menu,#burger")) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); burger.focus(); } });
 </script>
 </body>
 </html>
