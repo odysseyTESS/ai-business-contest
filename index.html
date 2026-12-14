@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIビジネスコンテスト｜北大AIサークル HAC（2027年1月8日・9日 札幌）</title>
+<meta name="description" content="2日間で、AIアプリをつくり、売り方まで考える。大学生限定・未経験歓迎・1人参加OK。2027年1月8日（金）・9日（土）、札幌のジョブキタビル8階で開催。主催：北大AIサークル HAC。">
+<meta property="og:title" content="AIビジネスコンテスト｜北大AIサークル HAC">
+<meta property="og:description" content="2日間で、AIアプリをつくり、売り方まで考える。大学生限定・未経験歓迎・1人参加OK。2027年1月8日・9日、札幌。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 型は Business Contest WING（https://businesscontest-wing.studio.site/）の実測値に合わせている。
+   色は 白／こげ茶／朱オレンジ／黄／うすい桃 の5色。 */
+:root{--white:#fff;--ink:#2A1A12;--orange:#D23A10;--orange-d:#A52C0A;--yellow:#FFD233;--pale:#FFF1E3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:700;color:var(--ink);background:var(--white);font-size:18px;line-height:1.7;letter-spacing:.02em;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{width:min(1000px,100% - 80px);margin-inline:auto}
+.nb{display:inline-block}
+section{padding:80px 0}
+
+/* 見出し：大きい見出し40px＋その下に小さい色つきの一言16px（WING と同じ組み） */
+.hd{margin-bottom:40px}
+.hd h2{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;font-size:40px;line-height:1.2}
+.hd p{font-size:16px;font-weight:900;line-height:1.4;margin-top:8px;color:var(--orange)}
+
+/* ボタン：287×58、角丸15、白い3pxの線（WING と同じ形） */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-width:287px;min-height:58px;background:var(--orange);color:#fff;border:3px solid #fff;border-radius:15px;padding:12px 28px;font:inherit;font-weight:700;font-size:16px;letter-spacing:.1em;line-height:1.3;text-decoration:none;transition:background-color .15s,transform .1s}
+.btn::after{content:"";width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);flex:none}
+a.btn:hover{background:#E04A1C}
+a.btn:active{background:var(--orange-d);transform:translateY(2px)}
+.btn.dark{background:var(--ink)}
+a.btn.dark:hover{opacity:.85}
+.btn.wait{background:#fff;color:var(--ink);border-color:var(--ink);cursor:default}
+.btn.wait::after{display:none}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* 上のメニュー：高さ104の無地の帯、右に208×56のボタン2つ */
+.head{position:sticky;top:0;z-index:10;background:var(--pale);transition:box-shadow .25s,background-color .25s}
+.head.on{background:#fff;box-shadow:0 2px 10px rgba(42,26,18,.18)}
+.head .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:104px;padding:22px 34px 22px 44px}
+.logo{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:30px;line-height:1;text-decoration:none;letter-spacing:.04em;display:flex;align-items:baseline;gap:10px}
+.logo small{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:16px;letter-spacing:.02em}
+.nav{display:flex;align-items:center;gap:22px}
+.nav .link{font-size:16px;text-decoration:underline;text-underline-offset:4px;display:flex;align-items:center;gap:6px}
+.nav .link::before{content:"";border-left:7px solid var(--orange);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.nav .btn{min-width:208px;min-height:56px;border-width:0;padding:10px 16px}
+.nav .btn.wait{border-width:2px}
+
+/* 最初の画面：高さ684、写真に黒40%（WING と同じ） */
+.fv{position:relative;min-height:684px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:48px 24px}
+.fv .bg{position:absolute;inset:0;background:var(--ink) url(assets/hero.jpg) center 40%/cover}
+.fv .bg::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.fv .box{position:relative;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.fv .who{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;font-size:20px;line-height:1.3}
+.fv .who b{border:1px solid #f0f0f0;padding:4px 8px;font-weight:700}
+.fv h1{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;font-size:clamp(36px,6vw,80px);line-height:1.2;letter-spacing:.03em;margin:18px 0 14px}
+.fv h1 span{display:inline-block}
+.fv .sub{font-size:22px;line-height:1.5}
+.fv .date{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:40px;line-height:56px}
+.fv .cta{margin-top:16px;text-shadow:none}
+
+/* 2枚目の大きな写真：高さ約970、右下に半透明の箱（幅59%） */
+.catch{padding:0;position:relative}
+.catch img{width:100%;height:968px;object-fit:cover;object-position:center 30%}
+.catch .box{position:absolute;right:0;bottom:0;width:59%;min-height:500px;display:flex;align-items:center;background:rgba(210,58,16,.9);color:#fff;padding:60px 72px}
+.catch .box p{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;font-size:40px;line-height:2.1;letter-spacing:.15em}
+.catch .box span{display:inline-block}
+
+/* どんなイベント？：左に写真340、右に太めの文（20px・行間30px・字間2px） */
+.about{padding-top:152px}
+.about .cols{display:grid;grid-template-columns:340px 1fr;gap:40px;align-items:start}
+.about .cols img{width:100%;aspect-ratio:1;object-fit:cover}
+.about .txt p{font-size:20px;line-height:30px;letter-spacing:2px}
+.about .txt p+p{margin-top:24px}
+.prize{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:4px solid var(--orange);margin-top:64px;padding-bottom:8px}
+.prize .tag{background:var(--yellow);border-radius:7px;padding:9px 30px;font-size:24px;line-height:1;margin-bottom:10px;white-space:nowrap}
+.prize .big{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;color:var(--orange);text-align:right;line-height:1.15}
+.prize .big small{font-size:40px}
+.prize .big b{font-weight:400;font-size:72px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.links a{position:relative;display:block;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none}
+.links img{width:100%;aspect-ratio:449/185;object-fit:cover;transition:transform .3s}
+.links a::before{content:"";position:absolute;inset:0;background:rgba(42,26,18,.45);z-index:1}
+.links a:hover img{transform:scale(1.05)}
+.links span{position:absolute;z-index:2;right:20px;bottom:16px;font-size:22px;display:flex;align-items:center;gap:12px}
+.links span::after{content:"";width:28px;height:28px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M12 8l6 6-6 6' fill='none' stroke='%232A1A12' stroke-width='3'/%3E%3C/svg%3E")}
+
+/* 3つの特徴：色の帯＋白いカード（角丸30・影）。WING は絵、ここは写真 */
+.feat{background:var(--yellow);margin-top:80px}
+.feat .hd p,.sns .hd p,.apply .hd p{color:var(--orange-d)}
+.feat .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat .card{background:#fff;border-radius:30px;box-shadow:0 0 10px rgba(0,0,0,.25);overflow:hidden;min-height:480px}
+.feat .card img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.feat .card div{padding:24px 26px 32px 30px}
+.feat .card h3{font-weight:900;font-size:20px;line-height:26px;margin-bottom:14px}
+.feat .card p{font-size:16px;line-height:25px;letter-spacing:1.6px;font-weight:500}
+
+/* 参加費に含まれるもの：濃い帯＋3列の白いカード（角丸16・右下に黄色い三角） */
+.incl{background:var(--orange);color:#fff}
+.incl .hd p{color:#fff}
+.incl .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.incl .item{position:relative;background:#fff;color:var(--ink);border-radius:16px;padding:28px 20px 30px;min-height:190px;text-align:center;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.incl .item::after{content:"";position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 40px 46px;border-color:transparent transparent var(--yellow) transparent}
+.incl .item h3{font-size:20px;line-height:28px;font-weight:900}
+.incl .item p{font-size:16px;line-height:24px;margin-top:10px;font-weight:500}
+.incl .fee{margin-top:40px;text-align:center;font-size:24px}
+.incl .fee b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:64px;line-height:1.2;margin:0 8px}
+.incl .fee span{background:var(--yellow);color:var(--ink);border-radius:7px;padding:4px 14px;font-size:20px}
+
+/* メンターと審査：写真の上に濃い膜70%＋白いカード2枚（角丸10） */
+.sup{position:relative;color:#fff;background:var(--ink) url(assets/support-bg.jpg) center/cover}
+.sup::before{content:"";position:absolute;inset:0;background:rgba(42,26,18,.72)}
+.sup .wrap{position:relative}
+.sup .hd p{color:#fff}
+.sup .lead{font-size:18px;line-height:28px;letter-spacing:1.8px;font-weight:500;max-width:740px;margin:-16px 0 40px}
+.sup .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sup .card{background:#fff;color:var(--ink);border-radius:10px;padding:24px 20px 30px}
+.sup .card h3{font-size:24px;line-height:1;display:flex;align-items:center;gap:10px;margin:0 0 16px 20px}
+.sup .card h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--orange)}
+.sup .card img{width:100%;aspect-ratio:449/257;object-fit:cover;border-radius:12px}
+.sup .card p{font-size:16px;line-height:25px;font-weight:500;margin-top:16px}
+
+/* 前回のようす：白地に写真の格子（WING の協賛の格子の位置） */
+.past .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.past .grid img{width:100%;aspect-ratio:1;object-fit:cover}
+.dot{display:flex;align-items:center;gap:8px;font-size:24px;line-height:1.2;margin:0 0 12px 12px}
+.dot::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--orange);flex:none}
+.past .dot{margin-left:0}
+.past .cap{margin-top:20px;font-weight:500}
+
+/* 2日間の流れ・開催概要：濃い色→白のグラデーション、半透明の枠（角丸15）に白い行（高さ59・角丸15） */
+.flow{background:linear-gradient(var(--orange) 47.5%,#fff 100%);color:#fff}
+.flow .hd p{color:#fff}
+.flow .dot::before{background:var(--yellow)}
+.panel{list-style:none;background:rgba(247,247,247,.3);border-radius:15px;padding:38px 36px;display:grid;gap:16px}
+.panel>*{display:flex;background:#fff;color:var(--ink);border-radius:15px;min-height:59px;padding:14px 25px;align-items:center;font-size:20px;line-height:1.5}
+.panel time,.panel dt{flex:none;width:135px}
+.flow .day{margin-bottom:96px}
+.flow .day:last-child{margin-bottom:0}
+/* 開催概要：白地に、うすい色の大きな箱（角丸16・影 4px 5px 20px）。1行69px、項目名200px＋内容（WING の OFFER DETAIL と同じ） */
+.info .card{background:var(--pale);border-radius:16px;box-shadow:4px 5px 20px rgba(0,0,0,.2);padding:24px 48px}
+.info .card div{display:flex;align-items:center;min-height:69px;padding:14px 21px;border-bottom:1px solid var(--ink);font-size:20px;line-height:1.5}
+.info .card div:last-child{border-bottom:0}
+.info .card dt{flex:none;width:200px;font-weight:900}
+.info .card dd{font-weight:500}
+
+/* 公式SNS：うすい色の帯、481×80・角丸12のボタン2つ、その下に埋め込み（WING の OFFICIAL MEDIA と同じ） */
+.sns{background:var(--pale)}
+.sns .lead{font-size:18px;line-height:28px;letter-spacing:1.8px;font-weight:500;max-width:660px;margin:-16px 0 40px}
+.sns .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.sns .sbtn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:80px;border-radius:12px;color:#fff;text-decoration:none;font-size:20px;line-height:28px;transition:filter .15s,transform .1s}
+.sns .sbtn:hover{filter:brightness(1.1)}
+.sns .sbtn:active{transform:translateY(2px)}
+.sns .sbtn svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2}
+.sns .ig{background:linear-gradient(45deg,#FF0055 0%,#F94CFF 100%)}
+.sns .x{background:#626262}
+.sns .x svg{fill:#fff;stroke:none}
+.sns .emb{margin-top:16px;background:#fff;border-radius:12px;overflow:hidden;min-height:120px}
+.sns .emb iframe{display:block;width:100%;border:0}
+.sns .emb .twitter-tweet{margin:0 auto!important}
+
+/* よくある質問 */
+.faq details{border-bottom:2px solid var(--ink)}
+.faq details:first-of-type{border-top:2px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:20px;line-height:1.5}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:12px;height:12px;border-right:3px solid var(--orange);border-bottom:3px solid var(--orange);transform:rotate(45deg);transition:transform .2s;flex:none;margin-right:8px}
+.faq details[open] summary::after{transform:rotate(225deg)}
+.faq .ans{padding:0 0 24px;max-width:40em;font-weight:500}
+.faq details[open] .ans{animation:open .25s ease-out}
+@keyframes open{from{opacity:0}to{opacity:1}}
+
+/* 帯：斜めのグラデーション、高さ200、白いボタン（WING の「公開中」の帯） */
+.strip{padding:40px 45px;min-height:200px;background:linear-gradient(114.23deg,var(--yellow) 0%,var(--orange) 100%);color:#fff;display:flex;align-items:center;justify-content:center;gap:24px 48px;flex-wrap:wrap}
+.strip .ttl small{display:block;font-size:20px;line-height:1.3;color:var(--ink)}
+.strip>div{text-align:center}
+.strip .ttl b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:40px;line-height:1.3;color:var(--ink)}
+.strip .state{display:inline-block;background:#fff;color:var(--orange);border:3px solid var(--orange);border-radius:8px;padding:12px 40px;font-size:20px;line-height:1.3}
+.strip .until{margin-top:12px;display:inline-flex;align-items:center;gap:12px;font-size:16px;background:#fff;color:var(--ink);border-radius:8px;padding:6px 14px}
+.strip .until i{font-style:normal;font-size:16px;font-weight:900}
+
+/* 申し込み：左に見出し、右上にボタン、右に大きな箱（WING と同じ置き方） */
+.apply{background:var(--pale)}
+.apply .top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.apply .cols{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start}
+.apply .lead{font-weight:500}
+.apply .box{background:#fff;border-radius:15px;padding:36px 40px}
+.apply .box h3{font-size:24px;line-height:1.3;font-weight:900;margin-bottom:20px}
+.apply .box ol{list-style:none;counter-reset:s}
+.apply .box li{counter-increment:s;display:flex;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ink)}
+.apply .box li::before{content:counter(s);font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:32px;line-height:1;color:var(--orange);flex:none;width:28px;text-align:center}
+.apply .note{margin-top:20px;font-weight:500}
+
+/* いちばん下：左右2色に割る（左うすい色・右濃い色）＋細い帯 */
+footer .split{display:grid;grid-template-columns:1fr 1fr}
+footer .l{background:var(--pale);padding:60px;display:flex;flex-direction:column;justify-content:flex-end;min-height:398px}
+footer .l .logo{font-size:44px}
+footer .l p{font-size:16px;font-weight:500;margin-top:16px}
+footer .r{background:var(--orange);color:#fff;padding:60px;display:flex;flex-direction:column;justify-content:center}
+footer .r h2{font-size:20px;line-height:30px;border-bottom:1px solid #fff;padding-bottom:8px;margin-bottom:14px;max-width:360px}
+footer .r ul{list-style:none;font-size:20px;line-height:30px}
+footer .r li{display:flex;align-items:center;gap:10px;padding:4px 0}
+footer .r li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--yellow)}
+footer .r a{text-decoration:none}
+footer .r a:hover{text-decoration:underline}
+footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;padding:12px 20px;text-align:center}
+
+/* 最初の画面のイベント名：左から現れる（1回だけ） */
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.fv h1 span{animation:wipe .7s cubic-bezier(.2,.7,.2,1) both}
+.fv h1 span:nth-child(2){animation-delay:.25s}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+@media (max-width:900px){
+  body{font-size:16px}
+  html{scroll-padding-top:76px}
+  .wrap{width:min(1000px,100% - 40px)}
+  section{padding:56px 0}
+  .hd{margin-bottom:28px}
+  .hd h2{font-size:30px}
+  .head .in{min-height:64px;padding:10px 16px}
+  .logo{font-size:24px}.logo small{display:none}
+  .nav .link,.nav .btn.dark{display:none}
+  .nav .btn{min-width:0;min-height:44px;font-size:16px;letter-spacing:.04em;padding:8px 14px}
+  .btn{min-width:0;width:100%;max-width:320px}
+  .fv{min-height:600px}
+  .fv .who{font-size:16px}
+  .fv .sub{font-size:17px}
+  .fv .date{font-size:28px;line-height:1.5}
+  .catch img{height:auto;aspect-ratio:4/3}
+  .catch .box{position:static;width:100%;min-height:0;padding:32px 20px 36px}
+  .catch .box p{font-size:24px;letter-spacing:.08em;line-height:1.8}
+  .about{padding-top:56px}
+  .about .cols{grid-template-columns:1fr;gap:24px}
+  .about .cols img{aspect-ratio:4/3}
+  .about .txt p{font-size:17px;line-height:1.75;letter-spacing:.04em}
+  .prize{flex-direction:column;align-items:flex-start;margin-top:40px}
+  .prize .tag{font-size:18px;padding:8px 18px}
+  .prize .big{text-align:left}
+  .prize .big small{font-size:24px}.prize .big b{font-size:40px}
+  .links{grid-template-columns:1fr;gap:16px;margin-top:32px}
+  .links span{font-size:18px}
+  .feat{margin-top:56px}
+  .feat .cards,.sup .cards{grid-template-columns:1fr}
+  .feat .card{min-height:0}
+  .incl .grid{grid-template-columns:1fr 1fr}
+  .incl .item{min-height:150px;padding:20px 12px 24px}
+  .incl .grid{grid-template-columns:1fr}
+  .incl .item{min-height:0;padding:18px 16px 20px}
+  .incl .fee{font-size:18px}.incl .fee b{font-size:44px}
+  .sup .lead{font-size:16px;letter-spacing:.04em;line-height:1.7;margin-top:-8px}
+  .past .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .dot{font-size:20px}
+  .flow .day{margin-bottom:48px}
+  .panel{padding:16px 12px;gap:10px}
+  .panel>*{font-size:16px;padding:12px 16px;min-height:50px}
+  .panel time{width:76px}
+  .info .card{padding:8px 18px}
+  .info .card div{flex-direction:column;align-items:flex-start;gap:2px;padding:14px 4px;font-size:16px;min-height:0}
+  .info .card dt{width:auto}
+  .faq summary{font-size:17px}
+  .sns .cols{grid-template-columns:1fr}
+  .sns .lead{font-size:16px;letter-spacing:.04em;line-height:1.7;margin-top:-8px}
+  .sns .sbtn{min-height:64px;font-size:18px}
+  .strip{padding:32px 20px;text-align:center}
+  .strip .ttl b{font-size:28px}
+  .strip .until{justify-content:center}
+  .apply .top{flex-direction:column;margin-bottom:24px}
+  .apply .cols{grid-template-columns:1fr;gap:24px}
+  .apply .box{padding:24px 18px}
+  footer .split{grid-template-columns:1fr}
+  footer .l,footer .r{padding:40px 24px;min-height:0}
+}
+</style>
+</head>
+<body>
+
+<header class="head" id="head">
+  <div class="in">
+    <a class="logo" href="#top">HAC<small>北大AIサークル</small></a>
+    <nav class="nav" aria-label="ページ内メニュー">
+      <a class="link" href="#flow">2日間の流れ</a>
+      <a class="link" href="#faq">よくある質問</a>
+      <a class="btn js-cta" href="#apply">申し込む</a>
+      <a class="btn dark" href="#info">開催概要</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="fv">
+  <div class="bg" role="img" aria-label="2026年10月に開催したAIビギナーズコンテストの参加者たち"></div>
+  <div class="box">
+    <p class="who"><b>大学生限定</b><span>未経験歓迎・1人参加OK</span></p>
+    <h1><span>AIビジネス</span><span>コンテスト</span></h1>
+    <p class="sub">北大AIサークル HAC　<span class="nb">札幌・ジョブキタビル 8階</span></p>
+    <p class="date">2027.1.8 金 – 1.9 土</p>
+    <p class="cta"><a class="btn js-cta" href="#apply">申し込みはこちら</a></p>
+  </div>
+</div>
+
+<section class="catch" aria-label="このイベントでやること">
+  <img src="assets/work.jpg" alt="ノートパソコンの画面を囲んで相談する参加者" width="2000" height="1194">
+  <div class="box"><p><span>2日間で、</span><span>AIアプリをつくり、</span><br><span>売り方まで考える。</span></p></div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="hd"><h2>どんなイベント？</h2><p>「AIビジネスコンテスト」とは</p></div>
+    <div class="cols">
+      <img src="assets/about.jpg" alt="1台のパソコンを囲んで相談するチーム" loading="lazy" width="800" height="800">
+      <div class="txt">
+        <p>初めて会う仲間とチームを組み、AIを使ってアプリを1本作ります。</p>
+        <p>そのアプリを「誰に」「いくらで」売るかまで考えて、2日目の最後に発表します。</p>
+        <p>将来のために何かしたい。でも、何を頑張ればいいのか分からない。そんな大学1・2年生に来てほしいイベントです。</p>
+      </div>
+    </div>
+    <div class="prize">
+      <p class="tag">参加者特典</p>
+      <p class="big"><small>ChatGPT 有料プランを</small><br><b>全員に無料提供</b></p>
+    </div>
+    <div class="links">
+      <a href="#past"><img src="assets/link1.jpg" alt="" loading="lazy" width="1000" height="412"><span>前回のようす</span></a>
+      <a href="#flow"><img src="assets/link2.jpg" alt="" loading="lazy" width="1000" height="412"><span>2日間の流れ</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="feat" id="feat">
+  <div class="wrap">
+    <div class="hd"><h2>3つの特徴</h2><p>はじめてでも参加しやすい理由</p></div>
+    <div class="cards">
+      <article class="card"><img src="assets/f1.jpg" alt="AIの使い方の講座を聞く参加者" loading="lazy" width="800" height="533"><div><h3>未経験でも<br>エントリーOK</h3><p>1日目に、AIの使い方のワークショップがあります。プログラミングをしたことがなくても、教わってから作り始められます。</p></div></article>
+      <article class="card"><img src="assets/f2.jpg" alt="笑いながら発表するチーム" loading="lazy" width="800" height="533"><div><h3>売り方まで考えて<br>発表する</h3><p>作ったアプリを「誰に・いくらで売るか」まで考えて発表します。発表は、起業家・経営者が審査します。</p></div></article>
+      <article class="card"><img src="assets/f3.jpg" alt="机を囲んで笑い合う参加者" loading="lazy" width="800" height="533"><div><h3>1人で来ても<br>チームができる</h3><p>チームは1日目の会場で作ります。アイスブレイクで話してから組むので、1人での参加でも大丈夫です。</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="incl" id="incl">
+  <div class="wrap">
+    <div class="hd"><h2>参加費に含まれるもの</h2><p>3,000円で、これが全部つきます</p></div>
+    <div class="grid">
+      <div class="item"><h3>ChatGPT 有料プラン</h3><p>参加者全員に無料で提供</p></div>
+      <div class="item"><h3>AIワークショップ</h3><p>1日目にAIの使い方を教わる</p></div>
+      <div class="item"><h3>メンターのサポート</h3><p>開発中、会場を回ります</p></div>
+      <div class="item"><h3>開発スペース</h3><p>2日間、会場で作業できる</p></div>
+      <div class="item"><h3>ドリンク・軽食・昼食</h3><p>昼食は2日目に出ます</p></div>
+      <div class="item"><h3>優勝チームへの賞金</h3><p>審査で選ばれたチームに</p></div>
+    </div>
+    <p class="fee">参加費<b>3,000円</b><span class="nb">定員 40名</span></p>
+  </div>
+</section>
+
+<section class="sup" id="support">
+  <div class="wrap">
+    <div class="hd"><h2>メンターと審査</h2><p>サポートのしくみ</p></div>
+    <p class="lead">はじめての人が最後まで作りきれるよう、開発の時間はメンターが支えます。発表は、起業家・経営者が審査します。</p>
+    <div class="cards">
+      <div class="card"><h3>メンター</h3><img src="assets/s1.jpg" alt="参加者のパソコンをいっしょに見るメンター" loading="lazy" width="1000" height="572"><p>開発の時間は、メンターが会場を回ります。手が止まったら、その場で聞けます。</p></div>
+      <div class="card"><h3>発表と審査</h3><img src="assets/s2.jpg" alt="発表を聞く参加者たち" loading="lazy" width="1000" height="572"><p>2日目の最後に、チームごとに発表します。起業家・経営者が審査し、優勝チームを表彰します。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="past" id="past">
+  <div class="wrap">
+    <div class="hd"><h2>前回のようす</h2><p>2026年10月「AIビギナーズコンテスト」</p></div>
+    <p class="dot">会場のようす</p>
+    <div class="grid">
+      <img src="assets/p1.jpg" alt="パソコンを並べて相談する参加者" loading="lazy" width="900" height="675">
+      <img src="assets/p2.jpg" alt="紙に書いたものを見せ合って笑う参加者" loading="lazy" width="900" height="675">
+      <img src="assets/p3.jpg" alt="講座を聞く会場全体" loading="lazy" width="900" height="675">
+      <img src="assets/p4.jpg" alt="机を囲んで話す参加者" loading="lazy" width="900" height="675">
+    </div>
+    <p class="cap">今回は、アプリを作ったあと、売り方まで考えます。</p>
+  </div>
+</section>
+
+<section class="info" id="info">
+  <div class="wrap">
+    <div class="hd"><h2>開催概要</h2><p>日時・会場・参加費</p></div>
+    <dl class="card">
+      <div><dt>イベント名</dt><dd>AIビジネスコンテスト</dd></div>
+      <div><dt>日時</dt><dd>2027年1月8日（金）19:00〜21:30<br>2027年1月9日（土）10:00〜19:00</dd></div>
+      <div><dt>会場</dt><dd>ジョブキタビル 8階（HAJ Empowerment／スペース360）　札幌市</dd></div>
+      <div><dt>対象</dt><dd>大学生（未経験歓迎・1人参加OK）</dd></div>
+      <div><dt>定員</dt><dd>40名</dd></div>
+      <div><dt>参加費</dt><dd>3,000円</dd></div>
+      <div><dt>申し込み締切</dt><dd>2027年1月5日（火）</dd></div>
+      <div><dt>キャンセル</dt><dd>2027年1月5日（火）までのご連絡で、参加費をお返しします。</dd></div>
+      <div><dt>入場</dt><dd>どちらの日も、開場時刻より前には入れません。</dd></div>
+      <div><dt>主催</dt><dd>北大AIサークル HAC</dd></div>
+      <div><dt>共催</dt><dd>OpenAI Student Collective 北海道大学 Campus Lead</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="hd"><h2>よくある質問</h2><p>申し込む前に</p></div>
+    <details><summary>プログラミングをしたことがなくても参加できますか？</summary><div class="ans"><p>参加できます。1日目にAIの使い方のワークショップがあり、開発の時間はメンターが会場を回ります。</p></div></details>
+    <details><summary>1人で申し込んでも大丈夫ですか？</summary><div class="ans"><p>大丈夫です。チームは1日目の会場で作ります。</p></div></details>
+    <details><summary>前回のAIビギナーズコンテストに参加しました。また参加してもいいですか？</summary><div class="ans"><p>歓迎します。今回は「誰に・いくらで売るか」まで考えるので、前回とは違う体験になります。</p></div></details>
+    <details><summary>ChatGPT の有料プランに入っていなくても大丈夫ですか？</summary><div class="ans"><p>大丈夫です。参加者全員に、有料プランを無料で提供します。</p></div></details>
+    <details><summary>参加費はいつ、どうやって払いますか？</summary><div class="ans"><p>申し込みのあとにお送りするメールで、支払い方法（PayPay）と期限をご案内します。</p></div></details>
+    <details><summary>早めに会場に着いてもいいですか？</summary><div class="ans"><p>開場時刻（1日目 19:00、2日目 10:00）より前には入れません。時間になってからお越しください。</p></div></details>
+  </div>
+</section>
+
+<section class="sns" id="sns">
+  <div class="wrap">
+    <div class="hd"><h2>公式SNS</h2><p>HAC の活動のようす</p></div>
+    <p class="lead">ふだんの勉強会や講座のようす、イベントのお知らせは、Instagram と X で発信しています。</p>
+    <div class="cols">
+      <div>
+        <a class="sbtn ig" href="https://www.instagram.com/hokudai_ai_circle/" target="_blank" rel="noopener"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="20" height="20" rx="6"/><circle cx="14" cy="14" r="4.6"/><circle cx="20" cy="8" r="1" fill="#fff"/></svg>Instagram</a>
+        <div class="emb"><iframe src="https://www.instagram.com/hokudai_ai_circle/embed/" title="HAC の Instagram" height="560" loading="lazy" scrolling="no"></iframe></div>
+      </div>
+      <div>
+        <a class="sbtn x" href="https://x.com/123_ai64232" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9L1 2h7l4.8 6.4L18.2 2zm-1.2 18h1.9L7.1 3.9H5.1L17 20z"/></svg>X（旧Twitter）</a>
+        <div class="emb"><blockquote class="twitter-tweet" data-lang="ja" data-dnt="true"><a href="https://twitter.com/123_ai64232/status/2132115774265553096">HAC の X の投稿を見る</a></blockquote></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flow" id="flow">
+  <div class="wrap">
+    <div class="hd"><h2>2日間の流れ</h2><p>プログラム</p></div>
+    <div class="day">
+      <h3 class="dot">1日目　1月8日（金）</h3>
+      <ol class="panel">
+        <li><time>19:00-</time><span>開場・受付</span></li>
+        <li><time>19:15-</time><span>オープニング</span></li>
+        <li><time>19:30-</time><span>アイスブレイク</span></li>
+        <li><time>19:50-</time><span>AIワークショップ</span></li>
+        <li><time>20:30-</time><span>チームづくり・アイデア出し</span></li>
+        <li><time>21:30</time><span>終了</span></li>
+      </ol>
+    </div>
+    <div class="day">
+      <h3 class="dot">2日目　1月9日（土）</h3>
+      <ol class="panel">
+        <li><time>10:00-</time><span>開場・開発</span></li>
+        <li><time>12:00-</time><span>昼食</span></li>
+        <li><time>13:00-</time><span>開発</span></li>
+        <li><time>14:30-</time><span>中間報告</span></li>
+        <li><time>16:30-</time><span>発表・審査</span></li>
+        <li><time>18:00-</time><span>表彰・交流会</span></li>
+        <li><time>19:00</time><span>終了</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <p class="ttl"><small>北大AIサークル HAC</small><b>AIビジネスコンテスト</b></p>
+  <div>
+    <span class="state js-state">受付準備中</span>
+    <p class="until"><i>申し込み締切</i>2027/1/5（火）まで</p>
+  </div>
+</div>
+
+<section class="apply" id="apply">
+  <div class="wrap">
+    <div class="top">
+      <div class="hd"><h2>申し込み</h2><p>コンテスト申し込み</p></div>
+      <a class="btn js-cta" href="#apply">申し込みはこちら</a>
+    </div>
+    <div class="cols">
+      <p class="lead">申し込みは Google フォームで受け付けます。締切は2027年1月5日（火）、定員は40名です。</p>
+      <div class="box">
+        <h3>申し込みから当日まで</h3>
+        <ol>
+          <li>フォームに、名前・大学・学部・学年・メールアドレスなどを入力する</li>
+          <li>届いたメールの案内にそって、参加費 3,000円を支払う</li>
+          <li>1月8日（金）19:00に会場へ</li>
+        </ol>
+        <p class="note js-wait-note">フォームの準備ができしだい、このページのボタンから申し込めるようになります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="split">
+    <div class="l">
+      <p class="logo">HAC</p>
+      <p>主催　北大AIサークル HAC<br>共催　OpenAI Student Collective 北海道大学 Campus Lead</p>
+    </div>
+    <div class="r">
+      <h2>メニュー</h2>
+      <ul>
+        <li><a href="#about">どんなイベント？</a></li>
+        <li><a href="#flow">2日間の流れ</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+        <li><a href="#info">開催概要</a></li>
+        <li><a href="#apply">申し込み</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="copy">© 2026 北大AIサークル HAC</p>
+</footer>
+
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<script>
+// 申し込みフォームのURL。フォームができたら、ここに入れるだけでボタンが「申し込む」に変わる。
+const FORM_URL = "";
+document.querySelectorAll(".js-cta").forEach(a => {
+  if (FORM_URL) { a.href = FORM_URL; a.target = "_blank"; a.rel = "noopener"; }
+  else {
+    const s = document.createElement("span");
+    s.className = a.className.replace("js-cta", "wait"); s.setAttribute("role", "note");
+    s.textContent = a.closest(".nav") ? "申し込みは準備中" : "申し込みフォームは準備中です";
+    a.replaceWith(s);
+  }
+});
+if (FORM_URL) {
+  document.querySelectorAll(".js-wait-note").forEach(n => n.remove());
+  document.querySelectorAll(".js-state").forEach(n => n.textContent = "受付中");
+}
+// 上のメニュー：スクロールすると白い地＋影に切り替わる
+const head = document.getElementById("head");
+const onScroll = () => head.classList.toggle("on", window.scrollY > 40);
+onScroll(); addEventListener("scroll", onScroll, { passive: true });
+</script>
+</body>
+</html>
