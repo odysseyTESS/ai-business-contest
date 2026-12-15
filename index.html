@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap&text=12AI%E3%80%81%E3%80%9C%E3%81%84%E3%81%8A%E3%81%8B%E3%81%95%E3%81%96%E3%81%97%E3%81%98%E3%81%A4%E3%81%A6%E3%81%AE%E3%81%AF%E3%81%BE%E3%82%81%E3%82%8C%E3%82%AF%E3%82%B7%E3%83%81%E3%83%83%E3%83%97%E3%83%A0%E3%83%A7%E3%83%AF%E3%83%BC%E6%88%90%E6%97%A5%E7%99%BA%E7%9B%AE%E7%B5%90%E8%A1%A8%E9%96%93%EF%BC%81">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap&text=12AI%E2%80%A6%E3%80%81%E3%80%9C%E3%81%84%E3%81%8A%E3%81%8B%E3%81%8D%E3%81%8F%E3%81%95%E3%81%96%E3%81%97%E3%81%98%E3%81%9B%E3%81%9F%E3%81%A3%E3%81%A4%E3%81%A6%E3%81%A7%E3%81%A8%E3%81%AB%E3%81%AE%E3%81%AF%E3%81%B1%E3%81%BE%E3%82%81%E3%82%82%E3%82%84%E3%82%8A%E3%82%8B%E3%82%8C%E3%82%92%E3%82%93%E3%82%AA%E3%82%AF%E3%82%B0%E3%82%B7%E3%82%B9%E3%82%BF%E3%83%81%E3%83%83%E3%83%8B%E3%83%94%E3%83%97%E3%83%A0%E3%83%A1%E3%83%A7%E3%83%AF%E3%83%B3%E3%83%BC%E4%B8%80%E4%B8%AD%E4%BC%9A%E4%BD%9C%E5%82%99%E5%89%8D%E5%89%A3%E5%90%88%E5%9B%B2%E5%A0%B4%E5%A7%8B%E5%AE%88%E5%AF%84%E5%BE%85%E6%88%90%E6%88%A6%E6%97%A5%E6%9C%AC%E6%9C%BA%E6%BA%96%E7%94%BB%E7%95%AA%E7%99%BA%E7%9B%AE%E7%9B%B8%E7%9C%9F%E7%B5%90%E7%B7%92%E8%81%9E%E8%A1%A8%E8%A6%8B%E8%A9%B1%E8%AB%87%E8%AD%B0%E9%96%8B%E9%96%93%E9%9D%A2%EF%BC%81">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
 <style>
 /* 型は前回（2026年10月）の AIビギナーズコンテストの LP（https://ai-beginners-contest.pages.dev/）。CSS はそのまま借り、1月版で足した部品は最後にまとめた。 */
@@ -453,6 +453,33 @@ footer b{color:var(--paper);font-family:var(--display);font-weight:400;font-size
   .feature-n{width:48px;height:48px;font-size:20px;top:-20px;left:-10px}
   .feature-h{padding-left:30px}
   .feature-card,.feature:nth-child(even) .feature-card{margin-top:14px}
+}
+
+/* 文化祭風（前回のようす）：方眼の模造紙＋ポラロイド写真にテープ＋手書きキャプション */
+#scenes.g-sec{background-color:#FFF7E8;background-image:linear-gradient(rgba(47,111,224,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(47,111,224,.09) 1px,transparent 1px);background-size:28px 28px}
+#scenes .scene-tabs{border-bottom:0;gap:10px;margin-bottom:22px}
+#scenes .scene-tab{border:3px solid var(--ink);border-radius:6px;margin:0;background:#fff;padding:10px 4px;color:var(--g-muted);transform:rotate(var(--trot,-1.5deg));box-shadow:0 3px 0 var(--ink);transition:transform .12s}
+#scenes .scene-tab:nth-child(2){--trot:1.5deg}#scenes .scene-tab:nth-child(3){--trot:-1deg}#scenes .scene-tab:nth-child(4){--trot:2deg}
+#scenes .scene-tab[aria-selected="true"]{background:var(--orange);color:#fff;transform:rotate(var(--trot)) translateY(-3px)}
+#scenes .scene-track{gap:40px;padding:26px 22px 30px;scroll-padding-inline:22px}
+#scenes .scene-track .g-ph{aspect-ratio:auto;overflow:visible;border:0;border-radius:0;background:#fff;padding:12px 12px 56px;display:block;box-shadow:0 10px 18px rgba(40,30,10,.25);transform:rotate(var(--rot,-1.2deg))}
+#scenes .scene-track .g-ph:nth-child(even){--rot:1.2deg}
+#scenes .scene-track .g-ph img{position:static;aspect-ratio:3/2;height:auto;display:block;border:1px solid rgba(0,0,0,.08)}
+#scenes .scene-track .g-ph figcaption{position:absolute;left:0;right:0;bottom:13px;font-family:"Yomogi","Zen Maru Gothic",sans-serif;font-weight:400;font-size:22px;line-height:1.2;color:#2A2A2A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
+#scenes .scene-track .g-ph::before{content:"";position:absolute;top:-14px;left:50%;width:130px;height:30px;margin-left:-65px;background:var(--tape,rgba(255,214,122,.88));transform:rotate(-4deg);box-shadow:0 1px 3px rgba(0,0,0,.18);z-index:2}
+#scenes .scene-track .g-ph:nth-child(3n+2)::before{--tape:rgba(255,160,190,.85);transform:rotate(3deg)}
+#scenes .scene-track .g-ph:nth-child(3n)::before{--tape:rgba(160,225,170,.88);transform:rotate(-2deg)}
+#scenes .scene-arrow{top:calc(50% - 6px)}
+#scenes .scene-body{max-width:760px}
+#scenes .scene-desc{background-color:#fff;background-image:repeating-linear-gradient(transparent 0 31px,rgba(47,111,224,.13) 31px 32px);background-position:0 16px;border:3px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);padding:16px 22px;transform:rotate(-.6deg);max-width:36em}
+@media (max-width:640px){
+  #scenes .scene-tabs{gap:6px}
+  #scenes .scene-tab{padding:8px 2px;border-width:2px}
+  #scenes .scene-track{gap:28px;padding:20px 14px 24px;scroll-padding-inline:14px}
+  #scenes .scene-track .g-ph{padding:8px 8px 40px}
+  #scenes .scene-track .g-ph figcaption{font-size:16px;bottom:10px}
+  #scenes .scene-track .g-ph::before{width:90px;height:22px;margin-left:-45px;top:-10px}
+  #scenes .scene-desc{font-size:15px;padding:14px 16px}
 }
 
 /* ---------- co-host ---------- */
@@ -981,7 +1008,7 @@ footer a{color:#C9D2DA}
       <div class="scene-panel" role="tabpanel" id="scene-panel-0" aria-labelledby="scene-tab-0">
         <div class="scene-body">
           <button class="scene-arrow prev" aria-label="前の写真">‹</button>
-          <div class="scene-track"><figure class="g-ph"><img src="photos/ev-8878.jpg" alt="開始前、会場で準備をする参加者" loading="lazy"></figure><figure class="g-ph"><img src="photos/ev-8967.jpg" alt="オープニングの話を聞く参加者" loading="lazy"></figure><figure class="g-ph"><img src="photos/ev-8886.jpg" alt="プロジェクターを囲んで始まりを待つ参加者" loading="lazy"></figure></div>
+          <div class="scene-track"><figure class="g-ph"><img src="photos/ev-8878.jpg" alt="開始前、会場で準備をする参加者" loading="lazy"><figcaption>開始前、準備中…</figcaption></figure><figure class="g-ph"><img src="photos/ev-8967.jpg" alt="オープニングの話を聞く参加者" loading="lazy"><figcaption>オープニングのお話</figcaption></figure><figure class="g-ph"><img src="photos/ev-8886.jpg" alt="プロジェクターを囲んで始まりを待つ参加者" loading="lazy"><figcaption>はじまりを待つ</figcaption></figure></div>
           <button class="scene-arrow next" aria-label="次の写真">›</button>
         </div>
         <div class="scene-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -990,7 +1017,7 @@ footer a{color:#C9D2DA}
       <div class="scene-panel" role="tabpanel" id="scene-panel-1" aria-labelledby="scene-tab-1" hidden>
         <div class="scene-body">
           <button class="scene-arrow prev" aria-label="前の写真">‹</button>
-          <div class="scene-track"><figure class="g-ph"><img src="photos/ev-8955.jpg" alt="会場いっぱいに広がって開発する参加者" loading="lazy"></figure><figure class="g-ph"><img src="photos/ev-8899.jpg" alt="参加者のパソコンをいっしょにのぞき込む様子" loading="lazy"></figure><figure class="g-ph"><img src="photos/ev-8897.jpg" alt="机を寄せて開発するチーム" loading="lazy"></figure><figure class="g-ph"><img src="photos/ev-8907.jpg" alt="開発の合間にピースする参加者" loading="lazy"></figure><figure class="g-ph"><img src="photos/ev-8954.jpg" alt="ノートPCに向かって開発する参加者" loading="lazy"></figure><figure class="g-ph"><img src="photos/ev-8953.jpg" alt="画面を囲んで相談するチーム" loading="lazy"></figure></div>
+          <div class="scene-track"><figure class="g-ph"><img src="photos/ev-8955.jpg" alt="会場いっぱいに広がって開発する参加者" loading="lazy"><figcaption>会場いっぱいに開発中！</figcaption></figure><figure class="g-ph"><img src="photos/ev-8899.jpg" alt="参加者のパソコンをいっしょにのぞき込む様子" loading="lazy"><figcaption>メンターと一緒に</figcaption></figure><figure class="g-ph"><img src="photos/ev-8897.jpg" alt="机を寄せて開発するチーム" loading="lazy"><figcaption>机を寄せて作戦会議</figcaption></figure><figure class="g-ph"><img src="photos/ev-8907.jpg" alt="開発の合間にピースする参加者" loading="lazy"><figcaption>合間にピース！</figcaption></figure><figure class="g-ph"><img src="photos/ev-8954.jpg" alt="ノートPCに向かって開発する参加者" loading="lazy"><figcaption>もくもく開発</figcaption></figure><figure class="g-ph"><img src="photos/ev-8953.jpg" alt="画面を囲んで相談するチーム" loading="lazy"><figcaption>画面を囲んで相談</figcaption></figure></div>
           <button class="scene-arrow next" aria-label="次の写真">›</button>
         </div>
         <div class="scene-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -999,7 +1026,7 @@ footer a{color:#C9D2DA}
       <div class="scene-panel" role="tabpanel" id="scene-panel-2" aria-labelledby="scene-tab-2" hidden>
         <div class="scene-body">
           <button class="scene-arrow prev" aria-label="前の写真">‹</button>
-          <div class="scene-track"><figure class="g-ph"><img src="photos/ev-8961.jpg" alt="スクリーンの前で発表するチーム" loading="lazy"></figure><figure class="g-ph"><img src="photos/ev-8970.jpg" alt="発表を聞く会場" loading="lazy"></figure><figure class="g-ph"><img src="photos/ev-8976.jpg" alt="チームの発表を聞く参加者" loading="lazy"></figure></div>
+          <div class="scene-track"><figure class="g-ph"><img src="photos/ev-8961.jpg" alt="スクリーンの前で発表するチーム" loading="lazy"><figcaption>本番の発表！</figcaption></figure><figure class="g-ph"><img src="photos/ev-8970.jpg" alt="発表を聞く会場" loading="lazy"><figcaption>発表を見守る会場</figcaption></figure><figure class="g-ph"><img src="photos/ev-8976.jpg" alt="チームの発表を聞く参加者" loading="lazy"><figcaption>真剣に聞く</figcaption></figure></div>
           <button class="scene-arrow next" aria-label="次の写真">›</button>
         </div>
         <div class="scene-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -1008,7 +1035,7 @@ footer a{color:#C9D2DA}
       <div class="scene-panel" role="tabpanel" id="scene-panel-3" aria-labelledby="scene-tab-3" hidden>
         <div class="scene-body">
           <button class="scene-arrow prev" aria-label="前の写真">‹</button>
-          <div class="scene-track"><figure class="g-ph"><img src="photos/ev-8963.jpg" alt="2日間を終えた参加者の集合写真" loading="lazy"></figure><figure class="g-ph"><img src="photos/ev-8942.jpg" alt="ノートPCの前でピースする参加者" loading="lazy"></figure></div>
+          <div class="scene-track"><figure class="g-ph"><img src="photos/ev-8963.jpg" alt="2日間を終えた参加者の集合写真" loading="lazy"><figcaption>2日間おつかれさま！</figcaption></figure><figure class="g-ph"><img src="photos/ev-8942.jpg" alt="ノートPCの前でピースする参加者" loading="lazy"><figcaption>やりきったピース！</figcaption></figure></div>
           <button class="scene-arrow next" aria-label="次の写真">›</button>
         </div>
         <div class="scene-dots" aria-hidden="true"><i class="on"></i><i></i></div>
@@ -1174,10 +1201,11 @@ document.querySelectorAll(".js-form-open").forEach(a => { a.href = FORM_URL; });
   });});
   [].forEach.call(document.querySelectorAll('.scene-panel'),function(p){
     var tr=p.querySelector('.scene-track'),dots=p.querySelectorAll('.scene-dots i');
-    function step(d){var c=tr.querySelector('.g-ph');tr.scrollBy({left:d*(c.offsetWidth+18),behavior:'smooth'});}
+    function step(d){var c=tr.querySelector('.g-ph');tr.scrollBy({left:d*(c.offsetWidth+gap()),behavior:'smooth'});}
+    function gap(){return parseFloat(getComputedStyle(tr).columnGap)||18;}
     p.querySelector('.prev').addEventListener('click',function(){step(-1)});
     p.querySelector('.next').addEventListener('click',function(){step(1)});
-    tr.addEventListener('scroll',function(){var c=tr.querySelector('.g-ph');var i=Math.round(tr.scrollLeft/(c.offsetWidth+18));
+    tr.addEventListener('scroll',function(){var c=tr.querySelector('.g-ph');var i=Math.round(tr.scrollLeft/(c.offsetWidth+gap()));
       if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)i=dots.length-1;
       [].forEach.call(dots,function(d,j){d.className=j===i?'on':''});});
   });
