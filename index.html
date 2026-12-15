@@ -348,8 +348,8 @@ footer b{color:var(--paper);font-family:var(--display);font-weight:400;font-size
 .hero-target{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;color:var(--ink);font-weight:900;font-size:clamp(14px,2.2vw,18px);background:var(--paper);border:3px solid var(--ink);border-radius:10px;padding:6px 18px;box-shadow:0 4px 0 var(--ink);transform:rotate(-1.5deg)}
 .hero-target b{font-weight:900;color:var(--orange)}
 /* 「AI初心者限定」はタイトルの左上に斜めにのせる */
-.hero-title{position:relative;display:inline-block}
-.hero-title .hero-target{position:absolute;left:-.4em;top:-1.6em;z-index:1;margin:0;transform:rotate(-8deg)}
+.hero-title{display:inline-flex;flex-direction:column;align-items:center}
+.hero-title .hero-target{align-self:flex-start;margin:0 0 6px;transform:rotate(-6deg)}
 
 .hero-target b::after{content:"｜";color:var(--ink);margin-left:10px;font-weight:400}
 .hero-target b:last-child::after{content:none}
