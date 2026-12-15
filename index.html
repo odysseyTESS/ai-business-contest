@@ -49,7 +49,10 @@ p{margin:0}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
 /* ---------- header ---------- */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding:12px 16px 0}
+.nav{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:50;padding:12px 16px 0;transform:translateY(-130%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .25s,visibility 0s .45s}
+/* 1セクション目（MV）では隠し、掲示板セクションに来たらひょこっと出す */
+.nav.show{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .25s,visibility 0s}
+html{scroll-padding-top:84px}
 .nav-in{max-width:1080px;margin:0 auto;background:var(--paper);border:3px solid var(--ink);border-radius:999px;box-shadow:0 8px 24px rgba(17,17,17,.12);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 22px}
 .nav-logo{font-family:var(--display);font-size:15px;text-decoration:none;white-space:nowrap}
 .nav-logo span{color:var(--orange)}
@@ -67,8 +70,8 @@ p{margin:0}
 @media (max-width:720px){.nav-links{display:none}.nav-in{justify-content:space-between;padding-left:16px}.nav-logo{font-size:13px}}
 
 /* ---------- hero ---------- */
-.hero{background:#F6E7C8 radial-gradient(rgba(17,17,17,.06) 1px,transparent 1.4px) 0 0/14px 14px;position:relative;overflow:hidden;margin-top:-72px;padding:120px 0 84px;border-bottom:var(--line)}
-@media (max-width:720px){.hero{margin-top:-81px;min-height:100vh;min-height:100svh;padding:96px 0 40px;display:flex;flex-direction:column;justify-content:center}}
+.hero{background:#F6E7C8 radial-gradient(rgba(17,17,17,.06) 1px,transparent 1.4px) 0 0/14px 14px;position:relative;overflow:hidden;padding:120px 0 84px;border-bottom:var(--line)}
+@media (max-width:720px){.hero{min-height:100vh;min-height:100svh;padding:96px 0 40px;display:flex;flex-direction:column;justify-content:center}}
 .burst{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,255,255,.28) 0 4deg,transparent 4deg 12deg);pointer-events:none;animation:spin 120s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* 文化祭の準備風：写真の壁＋ガーランド */
@@ -1364,6 +1367,13 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:44px;bac
 // 申し込みフォームのURL。「別の画面で開く」リンクの行き先になる。
 const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe-xO9NvyVWrNtfy6qi5fJKTttvycmb65ervME0A-jKE9D7Hw/viewform";
 document.querySelectorAll(".js-form-open").forEach(a => { a.href = FORM_URL; });
+// ナビ：掲示板セクション（.mood-sec）の上端が画面の上まで来たら出す
+(function(){
+  var nav=document.querySelector('.nav'),mark=document.querySelector('.mood-sec');
+  if(!nav||!mark)return;
+  function upd(){nav.classList.toggle('show',mark.getBoundingClientRect().top<=100);}
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('.scene-tab'));
   tabs.forEach(function(t){t.addEventListener('click',function(){
