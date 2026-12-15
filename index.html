@@ -69,6 +69,7 @@ p{margin:0}
 .burst{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,255,255,.28) 0 4deg,transparent 4deg 12deg);pointer-events:none;animation:spin 120s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* 文化祭の準備風：写真の壁＋ガーランド */
+.hero-burst{background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,255,255,.55) 0 4deg,transparent 4deg 12deg)}
 .fes-wall{position:absolute;inset:0;pointer-events:none}
 .fes-wall::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 58% at 50% 54%,rgba(255,247,232,.94) 0 55%,rgba(255,247,232,.6) 78%,rgba(255,247,232,0) 100%)}
 .pol{position:absolute;margin:0;width:var(--w);background:#fff;padding:8px 8px 26px;box-shadow:0 10px 22px rgba(17,17,17,.22);transform:rotate(var(--r))}
@@ -330,7 +331,7 @@ footer b{color:var(--paper);font-family:var(--display);font-weight:400;font-size
 .hero-benefits li{display:flex;align-items:center;gap:8px;font-weight:900;font-size:clamp(15px,2.3vw,21px);line-height:1.5}
 .hero-benefits li i{flex:none;width:22px;height:22px;position:relative}
 .hero-benefits li i::after{content:"";position:absolute;left:6px;top:0;width:8px;height:15px;border:solid var(--orange);border-width:0 4px 4px 0;transform:rotate(45deg)}
-.hero-benefits em{font-style:normal;display:inline-block;background:linear-gradient(transparent 55%,#fff 55%);padding:0 2px}
+.hero-benefits em{font-style:normal;display:inline-block;background:linear-gradient(transparent 55%,#FFD27A 55%);padding:0 2px}
 .hero-benefits span{word-break:auto-phrase}
 .hero-stats b small{font-size:.5em;margin-left:2px;color:var(--ink)}
 .hero-stats{display:flex;gap:12px;justify-content:center}
@@ -704,6 +705,7 @@ footer a{color:#C9D2DA}
 <main id="top">
 <!-- ===== HERO ===== -->
 <div class="hero">
+  <div class="burst hero-burst" aria-hidden="true"></div>
   <div class="fes-wall" aria-hidden="true">
     <figure class="pol p1"><img src="photos/ev-8897.jpg" alt="" loading="eager" decoding="async"></figure>
     <figure class="pol p2"><img src="photos/ev-8932.jpg" alt="" loading="eager" decoding="async"></figure>
