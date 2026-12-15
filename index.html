@@ -340,8 +340,16 @@ footer b{color:var(--paper);font-family:var(--display);font-weight:400;font-size
 .hero-stats div{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.85);border:2.5px solid var(--ink);border-radius:14px;padding:6px 14px}
 .hero-stats b{font-family:var(--display);font-weight:400;font-size:28px;color:var(--orange);line-height:1}
 .hero-stats span{font-size:12px;font-weight:900;line-height:1.3;text-align:left}
-.hero-cta{display:flex;flex-direction:column;align-items:center;gap:4px}
-.hero-cta small{font-weight:500;font-size:10px;opacity:.7;letter-spacing:.02em}
+.hero-cta{display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:18px}
+.hero-cta .btn{position:relative}
+/* 「3分で」の吹き出しロゴ（ボタン文字の左上に斜めにのせる） */
+.min3{position:absolute;left:-14px;top:-30px;transform:rotate(-12deg);display:flex;align-items:center;gap:3px;pointer-events:none}
+.min3 b{position:relative;font-family:var(--display);font-weight:400;font-size:15px;line-height:1;color:var(--orange);background:var(--paper);border:3px solid var(--ink);border-radius:999px;padding:6px 11px 5px;box-shadow:0 3px 0 var(--ink)}
+.min3 b strong{font-weight:400;font-size:1.35em;color:var(--ink);margin-right:1px}
+.min3 b::after{content:"";position:absolute;left:58%;bottom:-11px;width:12px;height:12px;background:var(--paper);border:solid var(--ink);border-width:0 3px 3px 0;transform:skewX(28deg) rotate(45deg)}
+.min3 i{font-style:normal;font-family:var(--display);font-size:15px;line-height:1;color:var(--ink)}
+.min3 i:first-child{transform:translateY(-6px) rotate(-14deg)}
+.min3 i:last-child{transform:translateY(-6px) rotate(14deg)}
 @media (max-width:720px){.hero-target{flex-wrap:nowrap;white-space:nowrap;gap:4px;font-size:clamp(11px,3.4vw,15px);padding:5px 12px;border-width:2.5px}.hero-target b::after{margin-left:4px}.hero-benefits{align-items:flex-start;width:fit-content;max-width:100%;margin-inline:auto}.hero-benefits li{align-items:flex-start;text-align:left;font-size:clamp(13px,3.8vw,15px)}.hero-benefits li i{margin-top:3px}.hero-benefits li{gap:6px}.hero-stats b{font-size:24px}}
 /* ---------- assure (worries) ---------- */
 .assure{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:900px}
@@ -745,7 +753,7 @@ footer a{color:#C9D2DA}
       <div><span class="y">2027</span><span class="d">1/8<em>FRI</em> — 1/9<em>SAT</em></span></div>
       <div class="place">会場：ジョブキタビル 8階<small>札幌市中央区南1条西6丁目20-1</small></div>
     </div>
-    <div class="hero-cta"><a class="btn orange" href="#entry">参加を申し込む →</a><small>申し込みは3分で完了</small></div>
+    <div class="hero-cta"><a class="btn orange" href="#entry"><span class="min3" aria-hidden="true"><i>※</i><b><strong>3</strong>分で</b><i>※</i></span>参加を申し込む →</a></div>
   </div>
 </div>
 
