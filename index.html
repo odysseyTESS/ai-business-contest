@@ -18,6 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap&text=12AI%E3%80%81%E3%80%9C%E3%81%84%E3%81%8A%E3%81%8B%E3%81%95%E3%81%96%E3%81%97%E3%81%98%E3%81%A4%E3%81%A6%E3%81%AE%E3%81%AF%E3%81%BE%E3%82%81%E3%82%8C%E3%82%AF%E3%82%B7%E3%83%81%E3%83%83%E3%83%97%E3%83%A0%E3%83%A7%E3%83%AF%E3%83%BC%E6%88%90%E6%97%A5%E7%99%BA%E7%9B%AE%E7%B5%90%E8%A1%A8%E9%96%93%EF%BC%81">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
 <style>
 /* 型は前回（2026年10月）の AIビギナーズコンテストの LP（https://ai-beginners-contest.pages.dev/）。CSS はそのまま借り、1月版で足した部品は最後にまとめた。 */
@@ -428,6 +429,30 @@ footer b{color:var(--paper);font-family:var(--display);font-weight:400;font-size
   .feature-h h3{font-size:clamp(15px,4.3vw,17px)}
   .feature-h{flex-direction:column;gap:8px}
   .feature-card p{font-size:14.5px}
+}
+
+/* 文化祭風：模造紙の方眼＋ポラロイド写真をテープで貼る＋手書きキャプション */
+#about.sky{background-color:var(--sky);background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);background-size:28px 28px}
+.feature-ph{position:relative;overflow:visible;border:0;border-radius:0;background:#fff;padding:12px 12px 54px;aspect-ratio:auto;box-shadow:0 10px 18px rgba(20,40,60,.28);transform:rotate(var(--rot,-2deg))}
+.feature-ph img{aspect-ratio:3/2;height:auto;border:1px solid rgba(0,0,0,.08)}
+.feature-ph figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:"Yomogi","Zen Maru Gothic",sans-serif;font-size:21px;line-height:1.2;color:#2A2A2A;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feature-ph::before{content:"";position:absolute;top:-14px;left:50%;width:120px;height:30px;margin-left:-60px;background:var(--tape,rgba(255,214,122,.88));transform:rotate(var(--trot,-4deg));box-shadow:0 1px 3px rgba(0,0,0,.18);z-index:2;-webkit-mask:linear-gradient(90deg,transparent 0,#000 3px calc(100% - 3px),transparent 100%)}
+.feature:nth-child(1) .feature-ph{--rot:-2.2deg;--tape:rgba(255,214,122,.88);--trot:-5deg}
+.feature:nth-child(2) .feature-ph{--rot:2deg;--tape:rgba(255,160,190,.85);--trot:4deg}
+.feature:nth-child(3) .feature-ph{--rot:-1.6deg;--tape:rgba(160,225,170,.88);--trot:-3deg}
+.feature:nth-child(4) .feature-ph{--rot:2.4deg;--tape:rgba(255,190,120,.88);--trot:5deg}
+.feature-card{transform:rotate(var(--crot,1deg));background-color:var(--paper);background-image:repeating-linear-gradient(transparent 0 31px,rgba(47,111,224,.13) 31px 32px);background-position:0 18px}
+.feature:nth-child(even) .feature-card{--crot:-1deg}
+.feature-n{position:absolute;top:-26px;left:-18px;width:62px;height:62px;border-radius:50%;background:var(--orange);border:4px solid var(--ink);color:var(--paper);-webkit-text-stroke:0;font-size:26px;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);box-shadow:0 4px 0 var(--ink)}
+.feature-h{padding-left:34px}
+.feature-h h3{background:linear-gradient(transparent 62%,rgba(255,214,122,.75) 62% 92%,transparent 92%);display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (max-width:720px){
+  .feature-ph{padding:9px 9px 42px;margin:0 10px}
+  .feature-ph figcaption{font-size:17px;bottom:10px}
+  .feature-ph::before{width:90px;height:24px;margin-left:-45px;top:-11px}
+  .feature-n{width:48px;height:48px;font-size:20px;top:-20px;left:-10px}
+  .feature-h{padding-left:30px}
+  .feature-card,.feature:nth-child(even) .feature-card{margin-top:14px}
 }
 
 /* ---------- co-host ---------- */
@@ -913,28 +938,28 @@ footer a{color:#C9D2DA}
     </div>
     <div class="features3">
       <article class="feature">
-        <figure class="feature-ph"><img src="photos/ev-8977.jpg" alt="スクリーンを見ながらAIの使い方を教わる参加者（2026年10月）" loading="lazy"></figure>
+        <figure class="feature-ph"><img src="photos/ev-8977.jpg" alt="スクリーンを見ながらAIの使い方を教わる参加者（2026年10月）" loading="lazy"><figcaption>1日目、AIワークショップ！</figcaption></figure>
         <div class="feature-card">
           <div class="feature-h"><span class="feature-n">01</span><h3>AIの使い方を教わってから、<br>2日でオリジナルアプリを完成</h3></div>
           <p>1日目にAIでアプリを作るワークショップがあるので、コードが書けなくても大丈夫。詰まったら、会場を回るメンターにその場で聞けます。</p>
         </div>
       </article>
       <article class="feature">
-        <figure class="feature-ph"><img src="photos/ev-8879.jpg" alt="机を囲んで笑い合う参加者（2026年10月）" loading="lazy"></figure>
+        <figure class="feature-ph"><img src="photos/ev-8879.jpg" alt="机を囲んで笑い合う参加者（2026年10月）" loading="lazy"><figcaption>はじめましてのチーム結成</figcaption></figure>
         <div class="feature-card">
           <div class="feature-h"><span class="feature-n">02</span><h3>初対面の仲間と、<br>文化祭みたいにチームで走りきる</h3></div>
           <p>アイスブレイクで打ち解けてから、1日目の会場でチームを結成。企画・デザイン・発表など、得意なところで活躍できます。</p>
         </div>
       </article>
       <article class="feature">
-        <figure class="feature-ph"><img src="photos/ev-8960.jpg" alt="スクリーンの前で発表するチーム（2026年10月）" loading="lazy"></figure>
+        <figure class="feature-ph"><img src="photos/ev-8960.jpg" alt="スクリーンの前で発表するチーム（2026年10月）" loading="lazy"><figcaption>いざ、発表！</figcaption></figure>
         <div class="feature-card">
           <div class="feature-h"><span class="feature-n">03</span><h3><span class="new-tag">今回から</span><br>売り方まで考えて、<br>起業家・経営者の前で発表</h3></div>
           <p>作ったアプリを「誰に・いくらで売るか」まで考えて、チームごとに発表。審査員から直接講評をもらえ、優勝チームには賞金もあります。</p>
         </div>
       </article>
       <article class="feature">
-        <figure class="feature-ph"><img src="photos/ev-8963.jpg" alt="2日間を終えた参加者の集合写真（2026年10月）" loading="lazy"></figure>
+        <figure class="feature-ph"><img src="photos/ev-8963.jpg" alt="2日間を終えた参加者の集合写真（2026年10月）" loading="lazy"><figcaption>2日間おつかれさま〜！</figcaption></figure>
         <div class="feature-card">
           <div class="feature-h"><span class="feature-n">04</span><h3>表彰のあとは、<br>走りきった仲間と交流</h3></div>
           <p>優勝チームの表彰のあとは、チームの垣根をこえて交流の時間。初対面だった仲間と、2日間の達成感を分かち合えます。</p>
