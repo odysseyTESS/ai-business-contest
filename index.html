@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap&text=12AI%E2%80%A6%E3%80%81%E3%80%9C%E3%81%84%E3%81%8A%E3%81%8B%E3%81%8D%E3%81%8F%E3%81%95%E3%81%96%E3%81%97%E3%81%98%E3%81%9B%E3%81%9F%E3%81%A3%E3%81%A4%E3%81%A6%E3%81%A7%E3%81%A8%E3%81%AB%E3%81%AE%E3%81%AF%E3%81%B1%E3%81%BE%E3%82%81%E3%82%82%E3%82%84%E3%82%8A%E3%82%8B%E3%82%8C%E3%82%92%E3%82%93%E3%82%AA%E3%82%AF%E3%82%B0%E3%82%B7%E3%82%B9%E3%82%BF%E3%83%81%E3%83%83%E3%83%8B%E3%83%94%E3%83%97%E3%83%A0%E3%83%A1%E3%83%A7%E3%83%AF%E3%83%B3%E3%83%BC%E4%B8%80%E4%B8%AD%E4%BC%9A%E4%BD%9C%E5%82%99%E5%89%8D%E5%89%A3%E5%90%88%E5%9B%B2%E5%A0%B4%E5%A7%8B%E5%AE%88%E5%AF%84%E5%BE%85%E6%88%90%E6%88%A6%E6%97%A5%E6%9C%AC%E6%9C%BA%E6%BA%96%E7%94%BB%E7%95%AA%E7%99%BA%E7%9B%AE%E7%9B%B8%E7%9C%9F%E7%B5%90%E7%B7%92%E8%81%9E%E8%A1%A8%E8%A6%8B%E8%A9%B1%E8%AB%87%E8%AD%B0%E9%96%8B%E9%96%93%E9%9D%A2%EF%BC%81">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
 <style>
 /* 型は前回（2026年10月）の AIビギナーズコンテストの LP（https://ai-beginners-contest.pages.dev/）。CSS はそのまま借り、1月版で足した部品は最後にまとめた。 */
@@ -474,6 +474,34 @@ footer b{color:var(--paper);font-family:var(--display);font-weight:400;font-size
   .feature-card,.feature:nth-child(even) .feature-card{margin-top:14px}
 }
 
+/* 4つの特徴（v4）：写真と文章を1枚のカードにまとめ、2×2で並べる */
+.features3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 36px;max-width:1000px}
+.feature,.feature:nth-child(even){display:flex;flex-direction:column;position:relative;background-color:var(--paper);background-image:repeating-linear-gradient(transparent 0 31px,rgba(47,111,224,.13) 31px 32px);background-position:0 18px;border:4px solid var(--ink);border-radius:20px;box-shadow:0 8px 0 var(--ink);padding:16px 16px 26px;transform:rotate(var(--rot,-1deg))}
+.feature:nth-child(1){--rot:-1.2deg;--tape:rgba(255,214,122,.88);--trot:-5deg}
+.feature:nth-child(2){--rot:1.1deg;--tape:rgba(255,160,190,.85);--trot:4deg}
+.feature:nth-child(3){--rot:.9deg;--tape:rgba(160,225,170,.88);--trot:-3deg}
+.feature:nth-child(4){--rot:-1deg;--tape:rgba(255,190,120,.88);--trot:5deg}
+.feature::before{content:"";position:absolute;top:-16px;left:50%;width:120px;height:30px;margin-left:-60px;background:var(--tape);transform:rotate(var(--trot));box-shadow:0 1px 3px rgba(0,0,0,.18);z-index:3;-webkit-mask:linear-gradient(90deg,transparent 0,#000 3px calc(100% - 3px),transparent 100%)}
+.feature-ph,.feature:nth-child(even) .feature-ph{order:0;position:relative;margin:0;padding:0;border:3px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;box-shadow:none;transform:none;aspect-ratio:auto}
+.feature-ph::before{display:none}
+.feature-ph img{aspect-ratio:3/2;width:100%;height:auto;object-fit:cover;border:0}
+.feature-ph figcaption{position:absolute;left:auto;right:10px;bottom:10px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:2px 14px;font-size:17px;max-width:calc(100% - 20px)}
+.feature-card,.feature:nth-child(even) .feature-card{margin:0;padding:30px 8px 0;border:0;border-radius:0;box-shadow:none;background:none;transform:none;position:relative;flex:1}
+.feature-n{top:-26px;left:4px}
+.feature-h{padding-left:56px;min-height:20px}
+@media (max-width:820px){
+  .features3{grid-template-columns:1fr;gap:44px;max-width:560px}
+}
+@media (max-width:720px){
+  .feature,.feature:nth-child(even){padding:12px 12px 20px;transform:rotate(calc(var(--rot) * .6))}
+  .feature::before{width:90px;height:24px;margin-left:-45px;top:-12px}
+  .feature-ph,.feature:nth-child(even) .feature-ph{margin:0}
+  .feature-ph figcaption{font-size:15px;bottom:8px;right:8px}
+  .feature-card,.feature:nth-child(even) .feature-card{margin:0;padding:26px 4px 0}
+  .feature-n{top:-22px;left:2px}
+  .feature-h{padding-left:48px}
+}
+
 /* 文化祭風（前回のようす）：方眼の模造紙＋ポラロイド写真にテープ＋手書きキャプション */
 #scenes.g-sec{background-color:#FFF7E8;background-image:linear-gradient(rgba(47,111,224,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(47,111,224,.09) 1px,transparent 1px);background-size:28px 28px}
 #scenes .scene-tabs{border-bottom:0;gap:10px;margin-bottom:22px}
@@ -791,6 +819,125 @@ footer a{color:#C9D2DA}
 .msg-photo-box{position:absolute;right:0;bottom:0;width:65%;height:42%;background:rgba(255,112,30,.86);display:flex;align-items:center;justify-content:center;padding:24px}
 .msg-photo-text{margin:0;color:#fff;font-weight:900;font-size:clamp(24px,3.4vw,48px);line-height:1.75;letter-spacing:.15em;text-align:left}
 @media (max-width:720px){.msg-photo{height:auto}.msg-photo-img{position:static;display:block;height:auto;aspect-ratio:4/3}.msg-photo-box{position:relative;width:88%;height:auto;margin:-64px 0 0 auto;padding:30px 20px}.msg-photo-text{font-size:clamp(21px,6vw,26px);letter-spacing:.1em}}
+
+/* ===== 文化祭風（3セクション目以降、2026-12-16） ===== */
+:root{--hand:"Yomogi","Zen Maru Gothic",sans-serif;--tapeY:rgba(255,214,122,.92);--tapeP:rgba(255,160,190,.9);--tapeG:rgba(160,225,170,.92);--tapeB:rgba(159,214,237,.92);--bunting:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='54' viewBox='0 0 180 54'%3E%3Cpath d='M0 4 Q90 22 180 4' fill='none' stroke='%23111' stroke-width='2'/%3E%3Cpath d='M14 7 L42 11 L26 44Z' fill='%23FF701E' stroke='%23111' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M62 11 L94 13 L77 50Z' fill='%23FFD27A' stroke='%23111' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M112 12 L142 9 L128 46Z' fill='%239FD6ED' stroke='%23111' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M158 7 L178 4.5 L168 32Z' fill='%23fff' stroke='%23111' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");--confetti:radial-gradient(circle,#FF701E 0 3px,transparent 3.5px),radial-gradient(circle,#364FC7 0 2.5px,transparent 3px),radial-gradient(circle,#FFC53D 0 3px,transparent 3.5px),radial-gradient(circle,#2BA864 0 2.5px,transparent 3px),radial-gradient(circle,#FF8FB1 0 3px,transparent 3.5px)}
+/* 見出しの上の英字ラベル：手書きのマスキングテープ */
+.eyebrow{display:inline-block;font-family:var(--hand);font-size:17px;letter-spacing:.1em;color:var(--ink);background:var(--tapeY);padding:3px 20px 2px;transform:rotate(-2.5deg);clip-path:polygon(0 0,100% 0,97% 25%,100% 50%,97% 75%,100% 100%,0 100%,3% 75%,0 50%,3% 25%)}
+.dark .eyebrow{color:var(--ink)}
+/* 共通：上にテープを貼る */
+.tape-top{position:relative}
+
+/* --- モヤモヤ：方眼の模造紙に付箋を貼る --- */
+.worries-sec{background-color:#EAF6FB;background-image:linear-gradient(rgba(47,111,224,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(47,111,224,.1) 1px,transparent 1px);background-size:28px 28px}
+.worries-sec .sec-title .o{font-family:var(--hand);display:inline-block;transform:rotate(-4deg)}
+.worry{position:relative;background:var(--note,#FFF3A6);padding:26px 18px 26px;box-shadow:0 12px 14px -6px rgba(0,0,0,.25);transform:rotate(var(--r,-2deg));border-radius:2px 2px 18px 2px}
+.worry::before{content:"";position:absolute;top:-13px;left:50%;width:110px;height:28px;margin-left:-55px;background:var(--tape,var(--tapeB));transform:rotate(var(--tr,-4deg));box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.worry:nth-child(1){--note:#FFF3A6;--r:-2.2deg;--tape:var(--tapeB)}
+.worry:nth-child(2){--note:#FFD9E3;--r:1.8deg;--tape:var(--tapeY);--tr:3deg}
+.worry:nth-child(3){--note:#D9F2CB;--r:-1.2deg;--tape:var(--tapeP);--tr:-2deg}
+.worry .worry-art::before{background:rgba(255,255,255,.7)}
+.worry p{font-family:var(--hand);font-weight:400;font-size:clamp(19px,2vw,22px);line-height:1.6;color:#222}
+@media (max-width:720px){.worries{max-width:330px;margin:0 auto;gap:40px}.worry{padding:22px 14px}.worry p{font-size:19px}}
+
+/* --- 参加して作りきろう：紙吹雪＋手書きの横断幕 --- */
+.solve{background-color:var(--cream);background-image:var(--confetti);background-size:83px 71px,61px 97px,109px 53px,47px 89px,131px 67px;background-position:0 0,23px 41px,57px 11px,9px 63px,71px 29px}
+.solve h3{position:relative;background:#fff;border:var(--line);padding:26px 34px;box-shadow:0 8px 0 var(--ink);transform:rotate(-1.2deg);margin-top:30px}
+.solve h3::before,.solve h3::after{content:"";position:absolute;top:-48px;width:4px;height:48px;background:#8A6A44;border-radius:2px}
+.solve h3::before{left:14%;transform:rotate(-8deg)}.solve h3::after{right:14%;transform:rotate(8deg)}
+@media (min-width:721px){
+  .assure li{box-shadow:0 5px 0 var(--ink);transform:rotate(var(--r,-1deg))}
+  .assure li:nth-child(2){--r:1.2deg}.assure li:nth-child(3){--r:-.6deg}
+}
+@media (max-width:720px){.solve h3{padding:20px 18px;margin-top:26px}.solve h3::before,.solve h3::after{top:-40px;height:40px}}
+
+/* --- とは：クラフト紙の上に、目玉クリップのプリントと入場券 --- */
+.event-sec{background-color:#E2C597;background-image:repeating-linear-gradient(37deg,rgba(120,80,30,.06) 0 2px,transparent 2px 7px),repeating-linear-gradient(-53deg,rgba(255,255,255,.08) 0 1px,transparent 1px 9px);border-top:var(--line)}
+.event-sec .about-lead{color:#3A2A15}
+.event-box{position:relative}
+.event-grid>.event-box:first-child{transform:rotate(-1deg)}
+.event-grid>.event-box:first-child::before{content:"";position:absolute;top:-20px;left:50%;width:76px;height:30px;margin-left:-38px;background:#2A2A2A;border-radius:6px 6px 3px 3px;box-shadow:inset 0 -6px 0 rgba(255,255,255,.12),0 3px 4px rgba(0,0,0,.3)}
+.event-grid>.event-box:first-child::after{content:"";position:absolute;top:-34px;left:50%;width:50px;height:22px;margin-left:-25px;border:3.5px solid #9AA3AA;border-bottom:0;border-radius:12px 12px 0 0}
+.price-box2{transform:rotate(1deg);background-color:#FFF2C9;background-image:repeating-linear-gradient(90deg,transparent 0 14px,rgba(255,112,30,.07) 14px 15px)}
+.price-box2::before,.price-box2::after{content:"";position:absolute;top:96px;width:30px;height:30px;border-radius:50%;background:#E2C597;border:4px solid var(--ink)}
+.price-box2::before{left:-17px}.price-box2::after{right:-17px}
+.price-box2 .box-h{position:relative}
+.price-box2 .yen2{border-top:3px dashed rgba(17,17,17,.35);padding-top:14px}
+.price-box2 .box-h::after{content:"入場券";position:absolute;right:0;top:-6px;font-family:var(--display);font-size:13px;color:#E8443A;border:3px solid #E8443A;border-radius:50%;width:58px;height:58px;display:grid;place-items:center;transform:rotate(14deg);opacity:.85}
+
+/* --- 審査員・メンター：名札 --- */
+.people-sec{background-color:#FFF7E8;background-image:linear-gradient(rgba(255,112,30,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,112,30,.08) 1px,transparent 1px);background-size:28px 28px;border-top:var(--line)}
+.people-sec .host{position:relative;margin-top:34px;transform:rotate(-.6deg)}
+.people-sec .host::before{content:"";position:absolute;top:-30px;left:50%;width:84px;height:44px;margin-left:-42px;border:4px solid var(--ink);border-bottom:0;border-radius:20px 20px 0 0;background:transparent}
+.people-sec .host::after{content:"";position:absolute;top:14px;left:50%;width:50px;height:10px;margin-left:-25px;border-radius:6px;background:#FFF7E8;border:3px solid var(--ink)}
+.people-sec .host .host-top{margin-top:14px}
+.pgroup-h{font-family:var(--hand);font-weight:400;font-size:22px}
+.mentor2,.judge{position:relative;overflow:visible}
+.mentor2::before,.judge::before{content:"";position:absolute;top:-12px;left:28px;width:80px;height:24px;background:var(--tape,var(--tapeG));transform:rotate(-5deg);box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:1}
+.mentor2:nth-child(2){--tape:var(--tapeP);transform:rotate(.8deg)}
+.mentor2:nth-child(1){transform:rotate(-.6deg)}
+.judge{--tape:var(--tapeY)}
+.judge.tbd,.mentor2 .avatar.tbd{border-style:dashed}
+.judge.tbd .judge-name,.mentor2 .avatar.tbd+.m2-body b{font-family:var(--hand);font-weight:400;font-size:24px}
+
+/* --- 参加者の声：寄せ書きの付箋 --- */
+.voice-sec{background-color:#FFFDF6;background-image:var(--confetti);background-size:97px 83px,71px 107px,121px 61px,57px 93px,139px 77px;background-position:0 0,31px 47px,63px 13px,17px 71px,83px 37px}
+.vnums div{transform:rotate(var(--r,-1deg))}
+.vnums div:nth-child(2){--r:1deg}
+.vnums b i{font-family:var(--display)}
+.quotes{gap:26px 20px;padding-top:10px}
+.quotes blockquote{border:0;border-radius:2px 2px 16px 2px;background:var(--note,#FFF3A6);font-family:var(--hand);font-weight:400;font-size:20px;line-height:1.55;color:#222;padding:24px 20px 20px;box-shadow:0 12px 14px -6px rgba(0,0,0,.22);transform:rotate(var(--r,-2deg))}
+.quotes blockquote::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;margin:0 0 0 -42px;background:var(--tape,var(--tapeB));transform:rotate(-4deg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.quotes blockquote:nth-child(6n+1){--note:#FFF3A6;--r:-2deg}
+.quotes blockquote:nth-child(6n+2){--note:#FFD9E3;--r:1.6deg;--tape:var(--tapeY)}
+.quotes blockquote:nth-child(6n+3){--note:#D9F2CB;--r:-1deg;--tape:var(--tapeP)}
+.quotes blockquote:nth-child(6n+4){--note:#D6ECFF;--r:2deg;--tape:var(--tapeG)}
+.quotes blockquote:nth-child(6n+5){--note:#FFE2C2;--r:-1.6deg}
+.quotes blockquote:nth-child(6n){--note:#EADCFF;--r:1deg;--tape:var(--tapeY)}
+@media (max-width:720px){.quotes{max-width:360px;margin:0 auto}.quotes blockquote{font-size:18px}}
+
+/* --- 2日間の流れ：教室の黒板 --- */
+#flow.dark{position:relative;background-color:#2E4A3C;background-image:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.07),transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(255,255,255,.05),transparent 55%);box-shadow:inset 0 14px 0 #8A5A2B,inset 0 -22px 0 #8A5A2B,inset 0 -26px 0 rgba(0,0,0,.25);padding-block:72px 86px}
+#flow .sec-title{font-family:var(--hand);font-weight:400;font-size:clamp(32px,5vw,48px);color:#F4F1E8;text-shadow:0 0 1px rgba(255,255,255,.6),0 0 6px rgba(255,255,255,.18)}
+#flow .day2{background:transparent;border:2.5px dashed rgba(244,241,232,.55);border-radius:6px}
+#flow .day2-h .n{background:#FFE58A;color:#2E4A3C}
+#flow .day2-h b{font-family:var(--hand);color:#F4F1E8;font-size:24px}
+#flow .tl li{border-top:1.5px dashed rgba(244,241,232,.25)}
+#flow .tl time{color:#FFE58A}
+#flow .tl b{font-family:var(--hand);font-weight:400;font-size:18px;color:#F4F1E8}
+#flow .tl span{color:#C9D8CF}
+.nicchoku{position:absolute;right:28px;top:40px;writing-mode:vertical-rl;font-family:var(--hand);font-size:18px;color:rgba(244,241,232,.85);line-height:1.6;letter-spacing:.2em;border-left:2px solid rgba(244,241,232,.4);padding-left:6px}
+.chalk-tray{position:absolute;left:12%;bottom:22px;display:flex;gap:10px}
+.chalk-tray i{display:block;width:34px;height:8px;border-radius:3px;background:var(--c,#F4F1E8)}
+.chalk-tray i:nth-child(2){--c:#FFB3C1;width:22px}.chalk-tray i:nth-child(3){--c:#FFE58A;width:28px}
+@media (max-width:900px){.nicchoku{display:none}}
+@media (max-width:720px){#flow.dark{padding-block:56px 70px}#flow .tl b{font-size:16.5px}}
+
+/* --- よくある質問：罫線ノートの質問箱 --- */
+#faq{background-color:#FFFEF8;background-image:linear-gradient(90deg,transparent 0 46px,rgba(232,68,58,.35) 46px 48px,transparent 48px),repeating-linear-gradient(transparent 0 33px,rgba(47,111,224,.14) 33px 34px);border-top:var(--line)}
+.faq details{border-width:3px;border-radius:4px;box-shadow:0 5px 0 var(--ink);transform:rotate(var(--r,0deg))}
+.faq details:nth-child(odd){--r:-.5deg}.faq details:nth-child(even){--r:.5deg}
+.faq summary::before{content:"Q";width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;border:2.5px solid var(--ink);display:grid;place-items:center;font-size:14px;margin-top:-2px}
+.faq .a{font-family:var(--hand);font-size:17.5px;color:#2A2A2A;padding-left:62px;line-height:1.75}
+.faq .a::before{left:28px;font-family:var(--hand);font-size:20px;color:var(--blue)}
+
+/* --- 申し込み：ガーランド＋紙吹雪＋食券＋クリップボード --- */
+.entry{padding-top:120px}
+.entry-bunting{top:0}
+.entry::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--confetti);background-size:89px 73px,67px 101px,113px 59px,53px 87px,127px 71px;background-position:0 0,27px 43px,61px 17px,13px 67px,79px 31px;opacity:.55}
+.entry-in{z-index:1}
+.entry .steps li{border-style:dashed;border-width:3px;border-radius:6px;box-shadow:0 4px 0 var(--ink);transform:rotate(var(--r,-1deg))}
+.entry .steps li:nth-child(2){--r:1deg}.entry .steps li:nth-child(3){--r:-.5deg}
+.entry .steps li::before{background:var(--orange);border:2.5px solid var(--ink)}
+.form-box{position:relative;overflow:visible;margin-top:22px;background:#B98552;background-image:repeating-linear-gradient(93deg,rgba(0,0,0,.05) 0 3px,transparent 3px 11px);padding:38px 14px 14px;border-radius:16px}
+.form-box::before{content:"";position:absolute;top:-20px;left:50%;width:150px;height:46px;margin-left:-75px;background:linear-gradient(#F2F4F6,#AEB7BF);border:4px solid var(--ink);border-radius:12px 12px 6px 6px;box-shadow:0 4px 0 var(--ink);z-index:2}
+.form-box-h{background:#FFFDF6;border:3px solid var(--ink);border-bottom:2px dashed var(--ink);border-radius:4px 4px 0 0}
+.form-box iframe{border:3px solid var(--ink);border-top:0;border-radius:0 0 4px 4px}
+@media (max-width:720px){.entry{padding-top:96px}.form-box{padding:32px 8px 8px}.form-box::before{width:110px;height:38px;margin-left:-55px;top:-16px}}
+
+/* --- フッター：ガーランド --- */
+footer{position:relative;padding-top:64px}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:44px;background:var(--bunting) repeat-x 0 0/150px 45px}
 </style>
 </head>
 <body>
@@ -1153,6 +1300,8 @@ footer a{color:#C9D2DA}
 
 <!-- ===== FLOW ===== -->
 <section id="flow" class="dark">
+  <div class="nicchoku" aria-hidden="true">日直　HAC</div>
+  <div class="chalk-tray" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="head">
       <h2 class="sec-title">2日間の流れ</h2>
@@ -1184,6 +1333,7 @@ footer a{color:#C9D2DA}
 <!-- ===== ENTRY ===== -->
 <section id="entry" class="entry">
   <div class="burst" aria-hidden="true"></div>
+  <div class="bunting entry-bunting" aria-hidden="true"></div>
   <div class="wrap entry-in">
     <h2>2日間で、つくりきろう。</h2>
     <p><span class="ph">締切は2027年1月5日（火）、</span><span class="ph">定員は40名。</span><span class="ph">1人参加・初心者、大歓迎です。</span></p>
