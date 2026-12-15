@@ -75,7 +75,7 @@ html{scroll-padding-top:84px}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* 文化祭の準備風：写真の壁＋ガーランド */
 .hero-burst{background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,255,255,.55) 0 4deg,transparent 4deg 12deg)}
-.fes-wall{position:absolute;inset:0;pointer-events:none;transform:translateY(-64px)}
+.fes-wall{position:absolute;inset:0;pointer-events:none}
 .fes-wall::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 58% at 50% 54%,rgba(255,247,232,.94) 0 55%,rgba(255,247,232,.6) 78%,rgba(255,247,232,0) 100%)}
 .pol{position:absolute;margin:0;width:var(--w);background:#fff;padding:8px 8px 26px;box-shadow:0 10px 22px rgba(17,17,17,.22);transform:rotate(var(--r))}
 .pol img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -89,11 +89,10 @@ html{scroll-padding-top:84px}
 .pol.p6{--w:200px;--r:4deg;right:-2%;top:82%}
 .pol.p7{--w:170px;--r:-9deg;left:17%;top:30%}
 .pol.p8{--w:170px;--r:8deg;right:17%;top:32%}
-.bunting{position:absolute;left:0;right:0;top:0;height:54px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='54' viewBox='0 0 180 54'%3E%3Cpath d='M0 4 Q90 22 180 4' fill='none' stroke='%23111' stroke-width='2'/%3E%3Cpath d='M14 7 L42 11 L26 44Z' fill='%23FF701E' stroke='%23111' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M62 11 L94 13 L77 50Z' fill='%23FFD27A' stroke='%23111' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M112 12 L142 9 L128 46Z' fill='%239FD6ED' stroke='%23111' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M158 7 L178 4.5 L168 32Z' fill='%23fff' stroke='%23111' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x 0 0/180px 54px;opacity:.95}
+.bunting{position:absolute;left:0;right:0;top:78px;height:54px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='54' viewBox='0 0 180 54'%3E%3Cpath d='M0 4 Q90 22 180 4' fill='none' stroke='%23111' stroke-width='2'/%3E%3Cpath d='M14 7 L42 11 L26 44Z' fill='%23FF701E' stroke='%23111' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M62 11 L94 13 L77 50Z' fill='%23FFD27A' stroke='%23111' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M112 12 L142 9 L128 46Z' fill='%239FD6ED' stroke='%23111' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M158 7 L178 4.5 L168 32Z' fill='%23fff' stroke='%23111' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x 0 0/180px 54px;opacity:.95}
 @media (max-width:1100px){.pol.p7,.pol.p8{display:none}}
 @media (max-width:720px){
-  .bunting{top:0;transform:scale(.8);transform-origin:top left;width:125%}
-  .fes-wall{transform:translateY(-52px)}
+  .bunting{top:66px;transform:scale(.8);transform-origin:top left;width:125%}
   .fes-wall::after{background:radial-gradient(ellipse 52% 46% at 50% 50%,rgba(255,247,232,.9) 0 55%,rgba(255,247,232,.45) 85%,rgba(255,247,232,0) 100%)}
   .pol{padding:5px 5px 14px}.pol::before{width:40px;height:14px;top:-7px}
   .pol.p1{--w:130px;left:-34px;top:11%}.pol.p4{--w:130px;right:-34px;top:10%}
@@ -118,19 +117,6 @@ html{scroll-padding-top:84px}
   .lg-1{left:-14px;top:22%}.lg-2{right:-14px;top:22%}
   .lg-3{left:-14px;top:76%}.lg-4{right:-14px;top:66%}
   .lg-5{left:3%;top:89%}.lg-6{right:3%;top:88%}
-}
-/* MVレイアウト調整（2026-12-16）：写真がタイトル・本文に重ならないよう、画面幅ごとに枚数と位置を整理 */
-.pol.p7,.pol.p8{display:none}
-.hero-in .hero-cta{padding-top:30px}
-@media (max-width:1300px) and (min-width:721px){
-  .pol.p1,.pol.p4{display:none}
-  .pol.p2{--w:clamp(150px,19vw,230px);left:-3vw;top:40%}
-  .pol.p5{--w:clamp(150px,19vw,230px);right:-3vw;top:38%}
-  .pol.p3{--w:clamp(140px,17vw,210px);left:-2vw;top:74%}
-  .pol.p6{--w:clamp(140px,17vw,210px);right:-2vw;top:73%}
-}
-@media (max-width:720px){
-  .pol.p2,.pol.p5{display:none}
 }
 
 .hero-in{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
@@ -346,10 +332,6 @@ footer b{color:var(--paper);font-family:var(--display);font-weight:400;font-size
 /* ---------- hero (v2) ---------- */
 .hero-target{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;color:var(--ink);font-weight:900;font-size:clamp(14px,2.2vw,18px);background:var(--paper);border:3px solid var(--ink);border-radius:10px;padding:6px 18px;box-shadow:0 4px 0 var(--ink);transform:rotate(-1.5deg)}
 .hero-target b{font-weight:900;color:var(--orange)}
-/* 「AI初心者限定」はタイトルの左上に斜めにのせる */
-.hero-title{display:inline-flex;flex-direction:column;align-items:center}
-.hero-title .hero-target{align-self:flex-start;margin:0 0 6px;transform:rotate(-6deg)}
-
 .hero-target b::after{content:"｜";color:var(--ink);margin-left:10px;font-weight:400}
 .hero-target b:last-child::after{content:none}
 .hero-benefits{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;align-items:center}
@@ -772,28 +754,6 @@ footer a{color:#C9D2DA}
 .msg-photo-box{position:absolute;right:0;bottom:0;width:65%;height:42%;background:rgba(255,112,30,.86);display:flex;align-items:center;justify-content:center;padding:24px}
 .msg-photo-text{margin:0;color:#fff;font-weight:900;font-size:clamp(24px,3.4vw,48px);line-height:1.75;letter-spacing:.15em;text-align:left}
 @media (max-width:720px){.msg-photo{height:auto}.msg-photo-img{position:static;display:block;height:auto;aspect-ratio:4/3}.msg-photo-box{position:relative;width:88%;height:auto;margin:-64px 0 0 auto;padding:30px 20px}.msg-photo-text{font-size:clamp(21px,6vw,26px);letter-spacing:.1em}}
-
-/* MV再設計（重要度順：対象 → タイトル → ベネフィット → 日程・会場 → 申込 → 写真）。写真は文字の背景に敷かず、下に一列で並べる */
-.hero{padding:104px 0 0}
-.hero-in{gap:20px}
-.hero-title{display:flex;flex-direction:column;align-items:center;gap:10px}
-.hero-title .hero-target,.hero-target{align-self:center;margin:0;transform:none;display:flex;align-items:center;gap:.6em;background:none;border:0;box-shadow:none;padding:0;font-family:var(--display);font-weight:400;font-size:clamp(22px,3.2vw,36px);line-height:1.2;letter-spacing:.08em;color:var(--orange);-webkit-text-stroke:0;white-space:nowrap}
-.hero-target::before,.hero-target::after{content:"";width:clamp(28px,5vw,64px);height:4px;border-radius:2px;background:var(--ink)}
-.hero-in .hero-cta{padding-top:26px}
-.hero-photos{position:relative;display:flex;justify-content:center;gap:clamp(10px,1.6vw,22px);margin:56px auto 0;padding:0 16px 40px;max-width:1400px}
-.hero-photos .pol{position:relative;flex:0 1 210px;width:auto;min-width:0;padding:7px 7px 22px}
-.hero-photos .pol:nth-child(odd){transform:rotate(-3deg)}
-.hero-photos .pol:nth-child(even){transform:rotate(3deg) translateY(10px)}
-@media (max-width:1100px){.hero-photos .pol:nth-child(n+6){display:none}}
-@media (max-width:720px){
-  .hero{padding:84px 0 0;min-height:0;display:block}
-  .hero-in{gap:16px}
-  .hero-target{font-size:clamp(20px,6vw,26px)}
-  .hero-target::before,.hero-target::after{width:22px;height:3px}
-  .hero-photos{margin-top:40px;gap:8px;padding:0 10px 28px}
-  .hero-photos .pol{padding:4px 4px 12px}.hero-photos .pol::before{width:34px;height:12px;top:-6px}
-  .hero-photos .pol:nth-child(n+4){display:none}
-}
 </style>
 </head>
 <body>
@@ -811,6 +771,16 @@ footer a{color:#C9D2DA}
 <!-- ===== HERO ===== -->
 <div class="hero">
   <div class="burst hero-burst" aria-hidden="true"></div>
+  <div class="fes-wall" aria-hidden="true">
+    <figure class="pol p1"><img src="photos/ev-8897.jpg" alt="" loading="eager" decoding="async"></figure>
+    <figure class="pol p2"><img src="photos/ev-8932.jpg" alt="" loading="eager" decoding="async"></figure>
+    <figure class="pol p3"><img src="photos/ev-8954.jpg" alt="" loading="eager" decoding="async"></figure>
+    <figure class="pol p4"><img src="photos/ev-8931.jpg" alt="" loading="eager" decoding="async"></figure>
+    <figure class="pol p5"><img src="photos/ev-8899.jpg" alt="" loading="eager" decoding="async"></figure>
+    <figure class="pol p6"><img src="photos/ev-8955.jpg" alt="" loading="eager" decoding="async"></figure>
+    <figure class="pol p7"><img src="photos/ev-8879.jpg" alt="" loading="eager" decoding="async"></figure>
+    <figure class="pol p8"><img src="photos/ev-8953.jpg" alt="" loading="eager" decoding="async"></figure>
+  </div>
   <div class="bunting" aria-hidden="true"></div>
   <template id="saved-ai-logos"><!-- MVの浮かぶAIロゴ（2026-12-16 一旦非表示。戻すときは template を div aria-hidden="true" に戻す） -->
     <span class="logo-badge lg-5" title="Claude"><span class="sr">Claude</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></svg></span>
@@ -821,27 +791,17 @@ footer a{color:#C9D2DA}
     <span class="logo-badge lg-2" title="Genspark"><span class="sr">Genspark</span><img src="data:image/png;base64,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" alt=""></span>
   </template>
   <div class="wrap hero-in">
-    <div class="hero-title">
-      <p class="hero-target">AI初心者限定</p>
-      <h1 class="logo"><span class="ai">AI</span>ビギナーズ<small>コンテスト</small></h1>
-    </div>
+    <p class="hero-target"><b>AI初心者限定</b></p>
+    <h1 class="logo"><span class="ai">AI</span>ビギナーズ<small>コンテスト</small></h1>
     <ul class="hero-benefits">
       <li><i aria-hidden="true"></i><span>2日間で、AIアプリを<em>つくりきる</em></span></li>
-      <li><i aria-hidden="true"></i><span>初対面の仲間と、<em>文化祭前夜みたいな2日間</em></span></li>
+      <li><i aria-hidden="true"></i><span>初対面の仲間と、<em>文化祭前夜みたいな熱い2日間</em></span></li>
     </ul>
     <div class="date-card">
       <div><span class="y">2027</span><span class="d">1/8<em>FRI</em> — 1/9<em>SAT</em></span></div>
       <div class="place">会場：ジョブキタビル 8階<small>札幌市中央区南1条西6丁目20-1</small></div>
     </div>
     <div class="hero-cta"><a class="btn orange" href="#entry"><span class="min3" aria-hidden="true"><b><strong>3</strong>分で</b></span>参加を申し込む →</a></div>
-  </div>
-  <div class="hero-photos" aria-hidden="true">
-    <figure class="pol"><img src="photos/ev-8897.jpg" alt="" loading="eager" decoding="async"></figure>
-    <figure class="pol"><img src="photos/ev-8932.jpg" alt="" loading="eager" decoding="async"></figure>
-    <figure class="pol"><img src="photos/ev-8954.jpg" alt="" loading="eager" decoding="async"></figure>
-    <figure class="pol"><img src="photos/ev-8931.jpg" alt="" loading="eager" decoding="async"></figure>
-    <figure class="pol"><img src="photos/ev-8899.jpg" alt="" loading="eager" decoding="async"></figure>
-    <figure class="pol"><img src="photos/ev-8955.jpg" alt="" loading="eager" decoding="async"></figure>
   </div>
 </div>
 
