@@ -617,7 +617,7 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
     <details><summary>1人で申し込んでも大丈夫ですか？</summary><div class="ans"><p>大丈夫です。チームは1日目の会場で作ります。</p></div></details>
     <details><summary>前回のAIビギナーズコンテストに参加しました。また参加してもいいですか？</summary><div class="ans"><p>歓迎します。今回は「誰に・いくらで売るか」まで考えるので、前回とは違う体験になります。</p></div></details>
     <details><summary>ChatGPT の有料プランに入っていなくても大丈夫ですか？</summary><div class="ans"><p>大丈夫です。参加者全員に、有料プランを無料で提供します。</p></div></details>
-    <details><summary>参加費はいつ、どうやって払いますか？</summary><div class="ans"><p>申し込みのあとにお送りするメールで、支払い方法（PayPay）と期限をご案内します。</p></div></details>
+    <details><summary>参加費はいつ、どうやって払いますか？</summary><div class="ans"><p>申し込みフォームを送信したあとの画面で、支払い方法（PayPay）をご案内します。期限は2027年1月5日（火）です。</p></div></details>
     <details><summary>早めに会場に着いてもいいですか？</summary><div class="ans"><p>開場時刻（1日目 19:00、2日目 10:00）より前には入れません。時間になってからお越しください。</p></div></details>
   </div>
 </section>
@@ -689,15 +689,15 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
           <h3>申し込みから当日まで</h3>
           <ol>
             <li><span>フォームに、名前や大学、メールアドレスなどを入力する</span></li>
-            <li><span>届いたメールの案内にそって、参加費 3,000円を支払う</span></li>
+            <li><span>送信したあとの画面の案内にそって、参加費 3,000円を PayPay で支払う</span></li>
             <li><span>1月8日（金）19:00に会場へ</span></li>
           </ol>
           <p class="note js-wait-note">フォームの準備ができしだい、このページのボタンから申し込めるようになります。</p>
         </div>
       </div>
       <div class="form">
-        <div class="fbox"><iframe src="https://docs.google.com/forms/d/e/1FAIpQLSemJBEVVG6llCfqNGVE9FoY1IFiFUP6RhlNRwP4mzZvNU0JFQ/viewform?embedded=true" title="AIビギナーズコンテスト 申し込みフォーム" loading="lazy">読み込んでいます…</iframe></div>
-        <p class="alt">「次へ」を押すと、2ページ目で参加費の払い方が出ます。<br><a class="js-cta" href="#apply">うまく表示されないときは、フォームを別の画面で開く</a></p>
+        <div class="fbox"><iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe-xO9NvyVWrNtfy6qi5fJKTttvycmb65ervME0A-jKE9D7Hw/viewform?embedded=true" title="AIビギナーズコンテスト 申込フォーム" loading="lazy">読み込んでいます…</iframe></div>
+        <p class="alt">送信すると、参加費（PayPay）の払い方が画面に出ます。<br><a class="js-cta" href="#apply">うまく表示されないときは、フォームを別の画面で開く</a></p>
       </div>
     </div>
   </div>
@@ -730,7 +730,7 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
   io.observe(sns);
 })();
 // 申し込みフォームのURL。フォームができたら、ここに入れるだけでボタンが「申し込む」に変わる。
-const FORM_URL = "https://forms.gle/3pSMSiLfocp8ogNL7";
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe-xO9NvyVWrNtfy6qi5fJKTttvycmb65ervME0A-jKE9D7Hw/viewform";
 document.querySelectorAll(".js-cta").forEach(a => {
   if (FORM_URL) { a.href = FORM_URL; a.target = "_blank"; a.rel = "noopener"; }
   else {
