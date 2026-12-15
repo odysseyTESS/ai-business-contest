@@ -772,6 +772,28 @@ footer a{color:#C9D2DA}
 .msg-photo-box{position:absolute;right:0;bottom:0;width:65%;height:42%;background:rgba(255,112,30,.86);display:flex;align-items:center;justify-content:center;padding:24px}
 .msg-photo-text{margin:0;color:#fff;font-weight:900;font-size:clamp(24px,3.4vw,48px);line-height:1.75;letter-spacing:.15em;text-align:left}
 @media (max-width:720px){.msg-photo{height:auto}.msg-photo-img{position:static;display:block;height:auto;aspect-ratio:4/3}.msg-photo-box{position:relative;width:88%;height:auto;margin:-64px 0 0 auto;padding:30px 20px}.msg-photo-text{font-size:clamp(21px,6vw,26px);letter-spacing:.1em}}
+
+/* MV再設計（重要度順：対象 → タイトル → ベネフィット → 日程・会場 → 申込 → 写真）。写真は文字の背景に敷かず、下に一列で並べる */
+.hero{padding:104px 0 0}
+.hero-in{gap:20px}
+.hero-title{display:flex;flex-direction:column;align-items:center;gap:10px}
+.hero-title .hero-target,.hero-target{align-self:center;margin:0;transform:none;display:flex;align-items:center;gap:.6em;background:none;border:0;box-shadow:none;padding:0;font-family:var(--display);font-weight:400;font-size:clamp(22px,3.2vw,36px);line-height:1.2;letter-spacing:.08em;color:var(--orange);-webkit-text-stroke:0;white-space:nowrap}
+.hero-target::before,.hero-target::after{content:"";width:clamp(28px,5vw,64px);height:4px;border-radius:2px;background:var(--ink)}
+.hero-in .hero-cta{padding-top:26px}
+.hero-photos{position:relative;display:flex;justify-content:center;gap:clamp(10px,1.6vw,22px);margin:56px auto 0;padding:0 16px 40px;max-width:1400px}
+.hero-photos .pol{position:relative;flex:0 1 210px;width:auto;min-width:0;padding:7px 7px 22px}
+.hero-photos .pol:nth-child(odd){transform:rotate(-3deg)}
+.hero-photos .pol:nth-child(even){transform:rotate(3deg) translateY(10px)}
+@media (max-width:1100px){.hero-photos .pol:nth-child(n+6){display:none}}
+@media (max-width:720px){
+  .hero{padding:84px 0 0;min-height:0;display:block}
+  .hero-in{gap:16px}
+  .hero-target{font-size:clamp(20px,6vw,26px)}
+  .hero-target::before,.hero-target::after{width:22px;height:3px}
+  .hero-photos{margin-top:40px;gap:8px;padding:0 10px 28px}
+  .hero-photos .pol{padding:4px 4px 12px}.hero-photos .pol::before{width:34px;height:12px;top:-6px}
+  .hero-photos .pol:nth-child(n+4){display:none}
+}
 </style>
 </head>
 <body>
@@ -789,16 +811,6 @@ footer a{color:#C9D2DA}
 <!-- ===== HERO ===== -->
 <div class="hero">
   <div class="burst hero-burst" aria-hidden="true"></div>
-  <div class="fes-wall" aria-hidden="true">
-    <figure class="pol p1"><img src="photos/ev-8897.jpg" alt="" loading="eager" decoding="async"></figure>
-    <figure class="pol p2"><img src="photos/ev-8932.jpg" alt="" loading="eager" decoding="async"></figure>
-    <figure class="pol p3"><img src="photos/ev-8954.jpg" alt="" loading="eager" decoding="async"></figure>
-    <figure class="pol p4"><img src="photos/ev-8931.jpg" alt="" loading="eager" decoding="async"></figure>
-    <figure class="pol p5"><img src="photos/ev-8899.jpg" alt="" loading="eager" decoding="async"></figure>
-    <figure class="pol p6"><img src="photos/ev-8955.jpg" alt="" loading="eager" decoding="async"></figure>
-    <figure class="pol p7"><img src="photos/ev-8879.jpg" alt="" loading="eager" decoding="async"></figure>
-    <figure class="pol p8"><img src="photos/ev-8953.jpg" alt="" loading="eager" decoding="async"></figure>
-  </div>
   <div class="bunting" aria-hidden="true"></div>
   <template id="saved-ai-logos"><!-- MVの浮かぶAIロゴ（2026-12-16 一旦非表示。戻すときは template を div aria-hidden="true" に戻す） -->
     <span class="logo-badge lg-5" title="Claude"><span class="sr">Claude</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></svg></span>
@@ -810,7 +822,7 @@ footer a{color:#C9D2DA}
   </template>
   <div class="wrap hero-in">
     <div class="hero-title">
-      <p class="hero-target"><b>AI初心者限定</b></p>
+      <p class="hero-target">AI初心者限定</p>
       <h1 class="logo"><span class="ai">AI</span>ビギナーズ<small>コンテスト</small></h1>
     </div>
     <ul class="hero-benefits">
@@ -822,6 +834,14 @@ footer a{color:#C9D2DA}
       <div class="place">会場：ジョブキタビル 8階<small>札幌市中央区南1条西6丁目20-1</small></div>
     </div>
     <div class="hero-cta"><a class="btn orange" href="#entry"><span class="min3" aria-hidden="true"><b><strong>3</strong>分で</b></span>参加を申し込む →</a></div>
+  </div>
+  <div class="hero-photos" aria-hidden="true">
+    <figure class="pol"><img src="photos/ev-8897.jpg" alt="" loading="eager" decoding="async"></figure>
+    <figure class="pol"><img src="photos/ev-8932.jpg" alt="" loading="eager" decoding="async"></figure>
+    <figure class="pol"><img src="photos/ev-8954.jpg" alt="" loading="eager" decoding="async"></figure>
+    <figure class="pol"><img src="photos/ev-8931.jpg" alt="" loading="eager" decoding="async"></figure>
+    <figure class="pol"><img src="photos/ev-8899.jpg" alt="" loading="eager" decoding="async"></figure>
+    <figure class="pol"><img src="photos/ev-8955.jpg" alt="" loading="eager" decoding="async"></figure>
   </div>
 </div>
 
