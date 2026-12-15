@@ -121,8 +121,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offse
 
 /* 3つの特徴：色の帯＋白いカード（角丸30・影）。WING は絵、ここは写真 */
 .feat{background:var(--yellow);margin-top:80px}
-.feat .hd p,.sns .hd p,.apply .hd p,.sponsor .hd p,.faq .hd p{color:var(--orange-d)}
-.feat .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat .hd p,.feat .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .feat .card{background:#fff;border-radius:30px;box-shadow:0 0 10px rgba(0,0,0,.25);overflow:hidden;min-height:480px}
 .feat .card img{width:100%;aspect-ratio:3/2;object-fit:cover}
 .feat .card div{padding:24px 26px 32px 30px}
@@ -179,6 +178,9 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offse
 .sponsor .logos img{width:100%;height:auto;display:block}
 .sponsor .logos a.osc{flex-direction:column;gap:12px;color:#000}
 .sponsor .osc svg{width:30%;flex:none;height:auto}
+.sponsor .logos a.hac{flex-direction:column;gap:14px;color:var(--ink)}
+.sponsor .hac img{width:52%;border-radius:50%}
+.sponsor .hac b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:30px;line-height:1;letter-spacing:.04em}
 .sponsor .osc b{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:500;font-size:26px;line-height:1.15;letter-spacing:-.01em;text-align:center}
 
 /* 前回のようす：白地に写真の格子（WING の協賛の格子の位置） */
@@ -219,24 +221,6 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offse
 .info .card dd{font-weight:500}
 
 /* 公式SNS：うすい色の帯、481×80・角丸12のボタン2つ、その下に埋め込み（WING の OFFICIAL MEDIA と同じ） */
-.sns{background:#fff}
-.sns .lead{font-size:18px;line-height:28px;letter-spacing:1.8px;font-weight:500;max-width:660px;margin:-16px 0 40px}
-.sns .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.sns .sbtn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:80px;border-radius:12px;color:#fff;text-decoration:none;font-size:20px;line-height:28px;transition:filter .15s,transform .1s}
-.sns .sbtn:hover{filter:brightness(1.1)}
-.sns .sbtn:active{transform:translateY(2px)}
-.sns .sbtn svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2}
-.sns .ig{background:linear-gradient(45deg,#FF0055 0%,#F94CFF 100%)}
-.sns .x{background:#626262}
-.sns .x svg{fill:#fff;stroke:none}
-.sns .emb{margin-top:16px;background:var(--pale);border-radius:12px;overflow:hidden;min-height:120px}
-.sns .emb iframe{display:block;width:100%;height:560px;border:0}
-.sns .emb .twitter-tweet{margin:0 auto!important}
-.sns .emb .twitter-tweet a{display:inline-flex;min-height:44px;align-items:center;padding:0 12px}
-.sns .igc{display:block;padding:16px;text-decoration:none}
-.sns .igc .g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.sns .igc img{width:100%;aspect-ratio:1;object-fit:cover}
-.sns .igc .t{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin-top:12px;font-size:16px;text-decoration:underline;text-underline-offset:4px}
 
 /* よくある質問（うすい色の帯。白い段が続かないように） */
 .faq{background:var(--pale)}
@@ -366,10 +350,7 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
   .info .card div{flex-direction:column;align-items:flex-start;gap:2px;padding:14px 4px;font-size:16px;min-height:0}
   .info .card dt{width:auto}
   .faq summary{font-size:17px}
-  .sns .cols{grid-template-columns:1fr}
-  .sns .lead{font-size:16px;letter-spacing:.04em;line-height:1.7;margin-top:-8px}
-  .sns .sbtn{min-height:64px;font-size:18px}
-  .strip{padding:32px 20px;text-align:center}
+        .strip{padding:32px 20px;text-align:center}
   .strip .ttl b{font-size:28px}
   .strip .until{justify-content:center}
   .apply .top{flex-direction:column;margin-bottom:24px}
@@ -385,9 +366,9 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
   .sponsor .logos{gap:16px}
   .sponsor figure{width:calc(50% - 8px)}
   .sponsor .osc b{font-size:15px}
+  .sponsor .hac b{font-size:20px}
   .sponsor .osc svg{width:34%}
-  .sns .emb iframe{height:420px}
-  footer .split{grid-template-columns:1fr}
+    footer .split{grid-template-columns:1fr}
   footer .l,footer .r{padding:40px 24px;min-height:0}
 }
 /* スマホ（600px未満）：審査員・メンターは PC と同じ6枠を2列で小さく並べる */
@@ -434,12 +415,11 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
       <li><a href="#incl">参加費に含まれるもの</a></li>
       <li><a href="#judges">審査員・メンター</a></li>
       <li><a href="#support">サポートと発表</a></li>
-      <li><a href="#sponsor">協力・共催</a></li>
+      <li><a href="#sponsor">主催・共催・協力</a></li>
       <li><a href="#past">前回のようす</a></li>
       <li><a href="#voice">前回の参加者の声</a></li>
       <li><a href="#info">開催概要</a></li>
       <li><a href="#faq">よくある質問</a></li>
-      <li><a href="#sns">公式SNS</a></li>
       <li><a href="#flow">2日間の流れ</a></li>
       <li><a href="#apply">申し込み</a></li>
     </ul>
@@ -541,15 +521,19 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
 
 <section class="sponsor" id="sponsor">
   <div class="wrap">
-    <div class="hd"><h2>協力・共催</h2><p>このイベントを支えてくださる企業・団体</p></div>
+    <div class="hd"><h2>主催・共催・協力</h2><p>このイベントをつくる団体・企業</p></div>
     <div class="logos">
       <figure>
-        <figcaption class="lb">会場協力</figcaption>
-        <a href="https://www.haj-emp.co.jp/" target="_blank" rel="noopener"><img src="assets/haj-empowerment-logo.png" alt="株式会社HAJエンパワーメント" width="699" height="145" loading="lazy"></a>
+        <figcaption class="lb">主催</figcaption>
+        <a class="hac" href="https://www.instagram.com/hokudai_ai_circle/" target="_blank" rel="noopener" aria-label="HAC"><img src="assets/hac-icon.jpg" alt="" width="600" height="600" loading="lazy"><b>HAC</b></a>
       </figure>
       <figure>
         <figcaption class="lb">共催</figcaption>
         <a class="osc" href="https://hubcnavi.net/openai_collective" target="_blank" rel="noopener" aria-label="OpenAI Student Collective"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/></svg><b>OpenAI<br>Student Collective</b></a>
+      </figure>
+      <figure>
+        <figcaption class="lb">会場協力</figcaption>
+        <a href="https://www.haj-emp.co.jp/" target="_blank" rel="noopener"><img src="assets/haj-empowerment-logo.png" alt="株式会社HAJエンパワーメント" width="699" height="145" loading="lazy"></a>
       </figure>
     </div>
   </div>
@@ -622,22 +606,6 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
   </div>
 </section>
 
-<section class="sns" id="sns">
-  <div class="wrap">
-    <div class="hd"><h2>公式SNS</h2><p>HAC の活動のようす</p></div>
-    <p class="lead">ふだんの勉強会や講座のようす、イベントのお知らせは、Instagram と X で発信しています。</p>
-    <div class="cols">
-      <div>
-        <a class="sbtn ig" href="https://www.instagram.com/hokudai_ai_circle/" target="_blank" rel="noopener"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="20" height="20" rx="6"/><circle cx="14" cy="14" r="4.6"/><circle cx="20" cy="8" r="1" fill="#fff"/></svg>Instagram</a>
-        <div class="emb"><a class="igc" href="https://www.instagram.com/hokudai_ai_circle/" target="_blank" rel="noopener"><span class="g"><img src="assets/ig1.jpg" alt="紙に答えを書きながら笑い合う参加者" loading="lazy" width="600" height="600"><img src="assets/ig2.jpg" alt="前で発表するチームと、聞く参加者" loading="lazy" width="600" height="600"><img src="assets/ig3.jpg" alt="机を囲んで話す参加者" loading="lazy" width="600" height="600"></span><span class="t">Instagram で活動のようすを見る</span></a></div>
-      </div>
-      <div>
-        <a class="sbtn x" href="https://x.com/123_ai64232" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9L1 2h7l4.8 6.4L18.2 2zm-1.2 18h1.9L7.1 3.9H5.1L17 20z"/></svg>X（旧Twitter）</a>
-        <div class="emb"><blockquote class="twitter-tweet" data-lang="ja" data-dnt="true"><a href="https://twitter.com/123_ai64232/status/2132115774265553096">HAC の X の投稿を見る</a></blockquote></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="flow" id="flow">
   <div class="wrap">
@@ -721,14 +689,6 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
 </footer>
 
 <script>
-// X の埋め込みの script は、公式SNS の段が近づいてから読み込む（最初の表示を軽くする）
-(() => {
-  const sns = document.getElementById("sns");
-  const load = () => { const t = document.createElement("script"); t.src = "https://platform.twitter.com/widgets.js"; t.async = true; t.charset = "utf-8"; document.body.appendChild(t); };
-  if (!("IntersectionObserver" in window)) return load();
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: "800px 0px" });
-  io.observe(sns);
-})();
 // 申し込みフォームのURL。フォームができたら、ここに入れるだけでボタンが「申し込む」に変わる。
 const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe-xO9NvyVWrNtfy6qi5fJKTttvycmb65ervME0A-jKE9D7Hw/viewform";
 document.querySelectorAll(".js-cta").forEach(a => {
