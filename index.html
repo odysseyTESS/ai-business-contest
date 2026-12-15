@@ -120,6 +120,19 @@ html{scroll-padding-top:84px}
   .lg-3{left:-14px;top:76%}.lg-4{right:-14px;top:66%}
   .lg-5{left:3%;top:89%}.lg-6{right:3%;top:88%}
 }
+/* MVレイアウト調整（2026-12-16）：写真がタイトル・本文に重ならないよう、画面幅ごとに枚数と位置を整理 */
+.pol.p7,.pol.p8{display:none}
+.hero-in .hero-cta{padding-top:30px}
+@media (max-width:1300px) and (min-width:721px){
+  .pol.p1,.pol.p4{display:none}
+  .pol.p2{--w:clamp(150px,19vw,230px);left:-3vw;top:40%}
+  .pol.p5{--w:clamp(150px,19vw,230px);right:-3vw;top:38%}
+  .pol.p3{--w:clamp(140px,17vw,210px);left:-2vw;top:74%}
+  .pol.p6{--w:clamp(140px,17vw,210px);right:-2vw;top:73%}
+}
+@media (max-width:720px){
+  .pol.p2,.pol.p5{display:none}
+}
 
 .hero-in{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
