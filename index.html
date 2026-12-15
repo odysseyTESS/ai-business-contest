@@ -651,6 +651,16 @@ a.ch3-brand:hover b{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:720px){.steps{grid-template-columns:1fr}.form-box iframe{height:760px}.form-box{border-radius:18px}}
 footer .fo{display:flex;flex-direction:column;gap:6px;align-items:center}
 footer a{color:#C9D2DA}
+
+/* 主催・共催・会場協力を前回の共催の帯と同じ形で並べる */
+.ch3-who{gap:14px}
+.ch3-row{display:grid;grid-template-columns:5.2em 1fr;align-items:center;gap:10px}
+.ch3-row + .ch3-row{border-top:2px dashed #D4DCE3;padding-top:14px}
+.ch3-row .ch3-label{align-self:center}
+.ch3-brand{text-decoration:none;color:var(--ink)}
+.ch3-icon{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);object-fit:cover;flex:none}
+.ch3-logo{height:34px;width:auto;flex:none}
+@media (max-width:620px){.ch3-row{grid-template-columns:1fr;gap:4px}.ch3-brand b{font-size:18px}.ch3-logo{height:28px}}
 </style>
 </head>
 <body>
@@ -696,14 +706,14 @@ footer a{color:#C9D2DA}
 </div>
 
 
-<!-- ===== CO-HOST ===== -->
+<!-- ===== 主催・共催・会場協力 ===== -->
 <section class="cohost3">
   <div class="wrap">
     <div class="ch3">
       <div class="ch3-who">
-        <span class="ch3-label">共催</span>
-        <a class="ch3-brand" href="https://hubcnavi.net/openai_collective" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg><div><b>OpenAI Student Collective</b><span>北海道大学 Campus Lead</span></div></a>
-        <a class="ch3-link" href="https://hubcnavi.net/openai_collective" target="_blank" rel="noopener">団体サイトを見る<span aria-hidden="true">→</span></a>
+        <div class="ch3-row"><span class="ch3-label">主催</span><a class="ch3-brand" href="https://www.instagram.com/hokudai_ai_circle/" target="_blank" rel="noopener"><img class="ch3-icon" src="assets/hac-icon.jpg" alt="" width="600" height="600"><div><b>HAC</b><span>北海道大学の学生によるAI団体</span></div></a></div>
+        <div class="ch3-row"><span class="ch3-label">共催</span><a class="ch3-brand" href="https://hubcnavi.net/openai_collective" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg><div><b>OpenAI Student Collective</b><span>北海道大学 Campus Lead</span></div></a></div>
+        <div class="ch3-row"><span class="ch3-label">会場協力</span><a class="ch3-brand" href="https://www.haj-emp.co.jp/" target="_blank" rel="noopener"><img class="ch3-logo" src="assets/haj-empowerment-logo.png" alt="株式会社HAJエンパワーメント" width="699" height="145"><div><span>スペース360（ジョブキタビル 8階）</span></div></a></div>
       </div>
       <div class="ch3-gift">
         <span class="ch3-tag">参加者特典</span>
@@ -842,7 +852,7 @@ footer a{color:#C9D2DA}
         </div>
       </article>
       <article class="feature">
-        <figure class="feature-ph"><img src="photos/work-2.jpg" alt="テーブルを囲んで相談するチーム（2026年10月）" loading="lazy"></figure>
+        <figure class="feature-ph"><img src="assets/f3.jpg" alt="机を囲んで笑い合う参加者（2026年10月）" loading="lazy"></figure>
         <div class="feature-card">
           <div class="feature-h"><span class="feature-n">02</span><h3>初対面の仲間と、<br>学校祭みたいにチームで走りきる</h3></div>
           <p>アイスブレイクで打ち解けてから、1日目の会場でチームを結成。企画・デザイン・発表など、得意なところで活躍できます。</p>
@@ -863,6 +873,54 @@ footer a{color:#C9D2DA}
         </div>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ===== SCENES（前回のようす） ===== -->
+<section class="g-sec" id="scenes">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">SCENES</span>
+      <h2 class="sec-title">前回のようす</h2>
+      <p class="about-lead"><span><span class="ph">2026年10月の</span><span class="ph">「AIビギナーズコンテスト」から</span></span></p>
+    </div>
+    <div class="scene-tabs" role="tablist" aria-label="前回のようす"><button class="scene-tab" role="tab" id="scene-tab-0" aria-controls="scene-panel-0" aria-selected="true">オープニング</button><button class="scene-tab" role="tab" id="scene-tab-1" aria-controls="scene-panel-1" aria-selected="false">開発</button><button class="scene-tab" role="tab" id="scene-tab-2" aria-controls="scene-panel-2" aria-selected="false">発表</button><button class="scene-tab" role="tab" id="scene-tab-3" aria-controls="scene-panel-3" aria-selected="false">表彰・交流</button></div>
+      <div class="scene-panel" role="tabpanel" id="scene-panel-0" aria-labelledby="scene-tab-0">
+        <div class="scene-body">
+          <button class="scene-arrow prev" aria-label="前の写真">‹</button>
+          <div class="scene-track"><figure class="g-ph"><img src="photos/open-1.jpg" alt="会場いっぱいの参加者がオープニングを聞く様子" loading="lazy"></figure><figure class="g-ph"><img src="assets/p3.jpg" alt="講座を聞く会場全体" loading="lazy"></figure><figure class="g-ph"><img src="assets/p2.jpg" alt="紙に書いたものを見せ合って笑う参加者" loading="lazy"></figure></div>
+          <button class="scene-arrow next" aria-label="次の写真">›</button>
+        </div>
+        <div class="scene-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+        <p class="scene-desc">イベントのゴールと2日間の進め方を説明します。アイスブレイクで初対面の緊張をほぐしてから、チームづくりへ。</p>
+      </div>
+      <div class="scene-panel" role="tabpanel" id="scene-panel-1" aria-labelledby="scene-tab-1" hidden>
+        <div class="scene-body">
+          <button class="scene-arrow prev" aria-label="前の写真">‹</button>
+          <div class="scene-track"><figure class="g-ph"><img src="photos/dev-2.jpg" alt="テーブルを囲んで開発するチーム" loading="lazy"></figure><figure class="g-ph"><img src="photos/mood-1.jpg" alt="ノートPCに向かって開発する参加者" loading="lazy"></figure><figure class="g-ph"><img src="assets/p1.jpg" alt="パソコンを並べて相談する参加者" loading="lazy"></figure><figure class="g-ph"><img src="assets/p6.jpg" alt="机に身を乗り出して笑い合うチーム" loading="lazy"></figure><figure class="g-ph"><img src="assets/s1.jpg" alt="参加者のパソコンをいっしょに見るメンター" loading="lazy"></figure></div>
+          <button class="scene-arrow next" aria-label="次の写真">›</button>
+        </div>
+        <div class="scene-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        <p class="scene-desc">チームで画面を囲み、AIに頼みながらアプリを形にしていく時間。詰まったら、会場を回るメンターにその場で聞けます。</p>
+      </div>
+      <div class="scene-panel" role="tabpanel" id="scene-panel-2" aria-labelledby="scene-tab-2" hidden>
+        <div class="scene-body">
+          <button class="scene-arrow prev" aria-label="前の写真">‹</button>
+          <div class="scene-track"><figure class="g-ph"><img src="photos/pres-1.jpg" alt="スクリーンの前で発表する様子" loading="lazy"></figure><figure class="g-ph"><img src="photos/pres-2.jpg" alt="スライドを映して説明する様子" loading="lazy"></figure><figure class="g-ph"><img src="assets/s2.jpg" alt="発表を聞く参加者たち" loading="lazy"></figure><figure class="g-ph"><img src="assets/p5.jpg" alt="作ったアプリの画面の前でピースする参加者" loading="lazy"></figure></div>
+          <button class="scene-arrow next" aria-label="次の写真">›</button>
+        </div>
+        <div class="scene-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+        <p class="scene-desc">完成したアプリをチームごとに発表します。審査員から、その場で講評をもらえます。</p>
+      </div>
+      <div class="scene-panel" role="tabpanel" id="scene-panel-3" aria-labelledby="scene-tab-3" hidden>
+        <div class="scene-body">
+          <button class="scene-arrow prev" aria-label="前の写真">‹</button>
+          <div class="scene-track"><figure class="g-ph"><img src="photos/party-1.jpg" alt="発表を終えて並ぶ参加者の集合写真" loading="lazy"></figure><figure class="g-ph"><img src="photos/party-2.jpg" alt="ピザを囲んでピースする参加者たち" loading="lazy"></figure><figure class="g-ph"><img src="assets/p7.jpg" alt="会場のあちこちからピースする参加者" loading="lazy"></figure></div>
+          <button class="scene-arrow next" aria-label="次の写真">›</button>
+        </div>
+        <div class="scene-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+        <p class="scene-desc">優勝チームを表彰したあとは、2日間を走りきった仲間と交流の時間です。</p>
+      </div>
   </div>
 </section>
 
@@ -984,20 +1042,6 @@ footer a{color:#C9D2DA}
   </div>
 </section>
 
-<!-- ===== ORGS ===== -->
-<section class="orgs">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="sec-title">主催・共催・会場協力</h2>
-    </div>
-    <div class="orgs-in">
-      <a class="org" href="https://www.instagram.com/hokudai_ai_circle/" target="_blank" rel="noopener"><span class="org-label">主催</span><span class="org-logo"><img class="round" src="assets/hac-icon.jpg" alt="" width="600" height="600" loading="lazy"><b class="big">HAC</b></span><small>北海道大学の学生によるAI団体</small></a>
-      <a class="org" href="https://hubcnavi.net/openai_collective" target="_blank" rel="noopener"><span class="org-label">共催</span><span class="org-logo"><svg aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg><b>OpenAI<br>Student Collective</b></span><small>北海道大学 Campus Lead</small></a>
-      <a class="org" href="https://www.haj-emp.co.jp/" target="_blank" rel="noopener"><span class="org-label">会場協力</span><span class="org-logo"><img src="assets/haj-empowerment-logo.png" alt="株式会社HAJエンパワーメント" width="699" height="145" loading="lazy"></span><small>スペース360（ジョブキタビル 8階）</small></a>
-    </div>
-  </div>
-</section>
-
 <!-- ===== ENTRY ===== -->
 <section id="entry" class="entry">
   <div class="burst" aria-hidden="true"></div>
@@ -1030,6 +1074,21 @@ footer a{color:#C9D2DA}
 // 申し込みフォームのURL。「別の画面で開く」リンクの行き先になる。
 const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe-xO9NvyVWrNtfy6qi5fJKTttvycmb65ervME0A-jKE9D7Hw/viewform";
 document.querySelectorAll(".js-form-open").forEach(a => { a.href = FORM_URL; });
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.scene-tab'));
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(o){var on=o===t;o.setAttribute('aria-selected',on);document.getElementById(o.getAttribute('aria-controls')).hidden=!on;});
+  });});
+  [].forEach.call(document.querySelectorAll('.scene-panel'),function(p){
+    var tr=p.querySelector('.scene-track'),dots=p.querySelectorAll('.scene-dots i');
+    function step(d){var c=tr.querySelector('.g-ph');tr.scrollBy({left:d*(c.offsetWidth+18),behavior:'smooth'});}
+    p.querySelector('.prev').addEventListener('click',function(){step(-1)});
+    p.querySelector('.next').addEventListener('click',function(){step(1)});
+    tr.addEventListener('scroll',function(){var c=tr.querySelector('.g-ph');var i=Math.round(tr.scrollLeft/(c.offsetWidth+18));
+      if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)i=dots.length-1;
+      [].forEach.call(dots,function(d,j){d.className=j===i?'on':''});});
+  });
+})();
 </script>
 </body>
 </html>
