@@ -238,10 +238,12 @@ footer .r dl{font-size:20px;line-height:30px;font-weight:700}
 footer .r dl div{display:flex;gap:20px;padding:14px 0}
 footer .r dl div+div{border-top:1px solid #fff}
 footer .r dt{flex:none}
-.sponsor{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-.sponsor img{width:220px;height:auto;display:block}
-footer .sp-logo{display:inline-block;background:#fff;padding:10px 14px;margin-bottom:6px}
-footer .sp-logo img{width:200px;height:auto;display:block}
+.sponsor .dot{margin-left:0}
+.sponsor .logos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sponsor .logos a{display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;background:#fff;border:1px solid #e3d6c8;padding:12%}
+.sponsor .logos img{width:100%;height:auto;display:block}
+.sponsor .cap{margin-top:16px;font-weight:500}
+@media (max-width:768px){.sponsor .logos{grid-template-columns:repeat(2,1fr)}}
 footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;padding:12px 20px;text-align:center}
 
 /* 最初の画面のイベント名：左から現れる（1回だけ） */
@@ -486,8 +488,19 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
       <div><dt>入場</dt><dd>どちらの日も、開場時刻より前には入れません。</dd></div>
       <div><dt>主催</dt><dd>北大AIサークル HAC</dd></div>
       <div><dt>共催</dt><dd>OpenAI Student Collective 北海道大学 Campus Lead</dd></div>
-      <div><dt>会場協力</dt><dd class="sponsor"><img src="assets/haj-empowerment.png" alt="HAJ Empowerment" width="220" height="45" loading="lazy"><span>株式会社HAJエンパワーメント（スペース360）</span></dd></div>
+      <div><dt>会場協力</dt><dd>株式会社HAJエンパワーメント（スペース360）</dd></div>
     </dl>
+  </div>
+</section>
+
+<section class="sponsor" id="sponsor">
+  <div class="wrap">
+    <div class="hd"><h2>SPONSORED</h2><p>このイベントを支えてくださる企業</p></div>
+    <p class="dot">会場協力</p>
+    <div class="logos">
+      <a href="https://www.haj-emp.co.jp/" target="_blank" rel="noopener"><img src="assets/haj-empowerment.png" alt="株式会社HAJエンパワーメント" width="699" height="145" loading="lazy"></a>
+    </div>
+    <p class="cap">会場のスペース360（ジョブキタビル 8階）をお貸しいただいています。</p>
   </div>
 </section>
 
@@ -590,7 +603,6 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
       <dl>
         <div><dt>主催</dt><dd>北大AIサークル HAC</dd></div>
         <div><dt>共催</dt><dd>OpenAI Student Collective 北海道大学 Campus Lead</dd></div>
-        <div><dt>会場協力</dt><dd><span class="sp-logo"><img src="assets/haj-empowerment.png" alt="HAJ Empowerment" width="200" height="41" loading="lazy"></span><br>スペース360（ジョブキタビル 8階）</dd></div>
       </dl>
     </div>
   </div>
