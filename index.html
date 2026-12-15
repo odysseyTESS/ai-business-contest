@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AIビジネスコンテスト｜北大AIサークル HAC（2027年1月8日・9日 札幌）</title>
-<meta name="description" content="2日間で、AIアプリをつくり、売り方まで考える。大学生限定・未経験歓迎・1人参加OK。2027年1月8日（金）・9日（土）、札幌のジョブキタビル8階で開催。主催：北大AIサークル HAC。">
-<meta property="og:title" content="AIビジネスコンテスト｜北大AIサークル HAC">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>AIビジネスコンテスト｜HAC（2027年1月8日・9日 札幌）</title>
+<meta name="description" content="2日間で、AIアプリをつくり、売り方まで考える。大学生限定・未経験歓迎・1人参加OK。2027年1月8日（金）・9日（土）、札幌のジョブキタビル8階で開催。主催：HAC。">
+<meta property="og:title" content="AIビジネスコンテスト｜HAC">
 <meta property="og:description" content="2日間で、AIアプリをつくり、売り方まで考える。大学生限定・未経験歓迎・1人参加OK。2027年1月8日・9日、札幌。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/hero.jpg">
@@ -142,6 +145,17 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offse
 .sup .card h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--orange)}
 .sup .card img{width:100%;aspect-ratio:449/257;object-fit:cover;border-radius:12px}
 .sup .card p{font-size:16px;line-height:25px;font-weight:500;margin-top:16px}
+/* メンター・審査員の顔：WING の JUDGES と同じ型（白いカード331幅・余白15・角丸16、写真300×176・角丸12、名前20px・肩書き15px、右下に黄色の三角） */
+.sup .dot.w{color:#fff;margin:0 0 16px}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px}
+.person{position:relative;background:#FBFBFB;color:var(--ink);border-radius:16px;padding:15px 15px 22px;text-align:center;overflow:hidden}
+.person::after{content:"";position:absolute;right:0;bottom:0;border-left:44px solid transparent;border-bottom:44px solid var(--yellow)}
+.person .ph{aspect-ratio:300/176;border-radius:12px;margin-bottom:24px;overflow:hidden;background:var(--pale);display:grid;place-items:center}
+.person .ph img{width:100%;height:100%;object-fit:cover}
+.person .ph span{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:22px;color:var(--orange);letter-spacing:.08em}
+.person .nm{font-size:20px;font-weight:700;line-height:1.4}
+.person .af{font-size:15px;font-weight:700;line-height:1.4;margin-top:8px}
+.sup .note{font-size:14px;color:var(--yellow);margin:-32px 0 48px}
 
 /* 前回のようす：白地に写真の格子（WING の協賛の格子の位置） */
 .past .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -243,6 +257,16 @@ footer .r dt{flex:none}
 .sponsor .logos a{display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;background:#fff;border:1px solid #e3d6c8;padding:12%}
 .sponsor .logos img{width:100%;height:auto;display:block}
 .sponsor .cap{margin-top:16px;font-weight:500}
+.sponsor .cap+.dot{margin-top:40px}
+.sponsor .logos a.osc{flex-direction:row;gap:5%;padding:8%;text-decoration:none;color:#000}
+.sponsor .osc svg{width:22%;flex:none;height:auto}
+.sponsor .osc b{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:500;font-size:clamp(13px,1.7vw,20px);line-height:1.1;letter-spacing:-.01em;text-align:left}
+/* 申し込みフォームの埋め込み：WING と同じく、申し込みの段の中に Google フォームをそのまま置く */
+.apply .form{margin-top:40px;background:#fff;border-radius:15px;padding:24px 24px 16px}
+.apply .form h3{font-size:24px;line-height:1.3;font-weight:900;margin-bottom:8px}
+.apply .form>p{font-weight:500;font-size:16px;margin-bottom:16px}
+.apply .form iframe{display:block;width:100%;height:1100px;border:0;background:#EEE}
+.apply .form .alt{margin:12px 0 0;font-size:14px;text-align:right}
 @media (max-width:768px){.sponsor .logos{grid-template-columns:repeat(2,1fr)}}
 footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;padding:12px 20px;text-align:center}
 
@@ -327,6 +351,14 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
   .apply .top{flex-direction:column;margin-bottom:24px}
   .apply .cols{grid-template-columns:1fr;gap:24px}
   .apply .box{padding:24px 18px}
+  .apply .form{padding:16px 10px 12px;margin-top:28px}
+  .apply .form iframe{height:760px}
+  .people{grid-template-columns:1fr 1fr;gap:10px}
+  .person{padding:10px 10px 18px}.person .ph{margin-bottom:14px}.person .ph span{font-size:15px}
+  .person .nm{font-size:17px}.person .af{font-size:13px}
+  .person::after{border-left-width:30px;border-bottom-width:30px}
+  .people .person.tbd:nth-child(3){display:none}
+  .sponsor .osc b{font-size:15px}
   footer .split{grid-template-columns:1fr}
   footer .l,footer .r{padding:40px 24px;min-height:0}
 }
@@ -336,7 +368,7 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
 
 <header class="head" id="head">
   <div class="in">
-    <a class="logo" href="#top">HAC<small>北大AIサークル</small></a>
+    <a class="logo" href="#top">HAC</a>
     <nav class="nav" aria-label="ページ内メニュー">
       <a class="link" href="#flow">2日間の流れ</a>
       <a class="link" href="#faq">よくある質問</a>
@@ -369,7 +401,7 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
   <div class="box">
     <p class="who"><b>大学生限定</b><span>未経験歓迎・1人参加OK</span></p>
     <h1><span>AIビジネス</span><span>コンテスト</span></h1>
-    <p class="sub">北大AIサークル HAC　<span class="nb">札幌・ジョブキタビル 8階</span></p>
+    <p class="sub">HAC　<span class="nb">札幌・ジョブキタビル 8階</span></p>
     <p class="date">2027.1.8 金 – 1.9 土</p>
     <p class="cta"><a class="btn js-cta" href="#apply">申し込みはこちら</a></p>
   </div>
@@ -430,8 +462,21 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
 
 <section class="sup" id="support">
   <div class="wrap">
-    <div class="hd"><h2>メンターと審査</h2><p>サポートのしくみ</p></div>
+    <div class="hd"><h2>メンター・審査員</h2><p>審査員とメンターの紹介</p></div>
     <p class="lead">はじめての人が最後まで作りきれるよう、開発の時間はメンターが支えます。発表は、起業家・経営者が審査します。</p>
+    <p class="dot w">審査員</p>
+    <div class="people">
+      <div class="person tbd"><div class="ph"><span>COMING SOON</span></div><p class="nm">近日公開</p><p class="af">決まりしだい、ここで紹介します</p></div>
+      <div class="person tbd"><div class="ph"><span>COMING SOON</span></div><p class="nm">近日公開</p><p class="af">決まりしだい、ここで紹介します</p></div>
+      <div class="person tbd"><div class="ph"><span>COMING SOON</span></div><p class="nm">近日公開</p><p class="af">決まりしだい、ここで紹介します</p></div>
+    </div>
+    <p class="dot w">メンター</p>
+    <div class="people">
+      <div class="person tbd"><div class="ph"><span>COMING SOON</span></div><p class="nm">近日公開</p><p class="af">決まりしだい、ここで紹介します</p></div>
+      <div class="person tbd"><div class="ph"><span>COMING SOON</span></div><p class="nm">近日公開</p><p class="af">決まりしだい、ここで紹介します</p></div>
+      <div class="person tbd"><div class="ph"><span>COMING SOON</span></div><p class="nm">近日公開</p><p class="af">決まりしだい、ここで紹介します</p></div>
+    </div>
+    <p class="note">※決まった方から順に載せます</p>
     <div class="cards">
       <div class="card"><h3>メンター</h3><img src="assets/s1.jpg" alt="参加者のパソコンをいっしょに見るメンター" loading="lazy" width="1000" height="572"><p>開発の時間は、メンターが会場を回ります。手が止まったら、その場で聞けます。</p></div>
       <div class="card"><h3>発表と審査</h3><img src="assets/s2.jpg" alt="発表を聞く参加者たち" loading="lazy" width="1000" height="572"><p>2日目の最後に、チームごとに発表します。起業家・経営者が審査し、優勝チームを表彰します。</p></div>
@@ -448,6 +493,10 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
       <img src="assets/p2.jpg" alt="紙に書いたものを見せ合って笑う参加者" loading="lazy" width="900" height="675">
       <img src="assets/p3.jpg" alt="講座を聞く会場全体" loading="lazy" width="900" height="675">
       <img src="assets/p4.jpg" alt="机を囲んで話す参加者" loading="lazy" width="900" height="675">
+      <img src="assets/p5.jpg" alt="作ったアプリの画面の前でピースする参加者" loading="lazy" width="900" height="900">
+      <img src="assets/p6.jpg" alt="机に身を乗り出して笑い合うチーム" loading="lazy" width="900" height="900">
+      <img src="assets/p7.jpg" alt="会場のあちこちからピースする参加者" loading="lazy" width="900" height="900">
+      <img src="assets/p8.jpg" alt="ノートパソコンに向かって開発する参加者" loading="lazy" width="900" height="900">
     </div>
     <p class="cap">今回は、アプリを作ったあと、売り方まで考えます。</p>
   </div>
@@ -486,7 +535,7 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
       <div><dt>申し込み締切</dt><dd>2027年1月5日（火）</dd></div>
       <div><dt>キャンセル</dt><dd>2027年1月5日（火）までのご連絡で、参加費をお返しします。</dd></div>
       <div><dt>入場</dt><dd>どちらの日も、開場時刻より前には入れません。</dd></div>
-      <div><dt>主催</dt><dd>北大AIサークル HAC</dd></div>
+      <div><dt>主催</dt><dd>HAC</dd></div>
       <div><dt>共催</dt><dd>OpenAI Student Collective 北海道大学 Campus Lead</dd></div>
       <div><dt>会場協力</dt><dd>株式会社HAJエンパワーメント（スペース360）</dd></div>
     </dl>
@@ -495,12 +544,17 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
 
 <section class="sponsor" id="sponsor">
   <div class="wrap">
-    <div class="hd"><h2>SPONSORED</h2><p>このイベントを支えてくださる企業</p></div>
+    <div class="hd"><h2>SPONSORED</h2><p>このイベントを支えてくださる企業・団体</p></div>
     <p class="dot">会場協力</p>
     <div class="logos">
       <a href="https://www.haj-emp.co.jp/" target="_blank" rel="noopener"><img src="assets/haj-empowerment-logo.png" alt="株式会社HAJエンパワーメント" width="699" height="145" loading="lazy"></a>
     </div>
     <p class="cap">会場のスペース360（ジョブキタビル 8階）をお貸しいただいています。</p>
+    <p class="dot">共催</p>
+    <div class="logos">
+      <a class="osc" href="https://hubcnavi.net/openai_collective" target="_blank" rel="noopener" aria-label="OpenAI Student Collective"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/></svg><b>OpenAI<br>Student<br>Collective</b></a>
+    </div>
+    <p class="cap">OpenAI Student Collective 北海道大学 Campus Lead のみなさんと一緒に開きます。</p>
   </div>
 </section>
 
@@ -563,7 +617,7 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
 </section>
 
 <div class="strip">
-  <p class="ttl"><small>北大AIサークル HAC</small><b>AIビジネスコンテスト</b></p>
+  <p class="ttl"><small>HAC</small><b>AIビジネスコンテスト</b></p>
   <div>
     <span class="state js-state">受付準備中</span>
     <p class="until"><i>申し込み締切</i>2027/1/5（火）まで</p>
@@ -588,6 +642,12 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
         <p class="note js-wait-note">フォームの準備ができしだい、このページのボタンから申し込めるようになります。</p>
       </div>
     </div>
+    <div class="form">
+      <h3>AIビジネスコンテスト 申し込みフォーム</h3>
+      <p>このページの中で、そのまま入力できます。「次へ」を押すと、2ページ目で参加費の払い方が出ます。</p>
+      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSemJBEVVG6llCfqNGVE9FoY1IFiFUP6RhlNRwP4mzZvNU0JFQ/viewform?embedded=true" title="AIビジネスコンテスト 申し込みフォーム" loading="lazy">読み込んでいます…</iframe>
+      <p class="alt"><a class="js-cta" href="#apply">うまく表示されないときは、フォームを別の画面で開く</a></p>
+    </div>
   </div>
 </section>
 
@@ -597,16 +657,15 @@ footer .copy{background:#fff;min-height:65px;display:flex;align-items:center;jus
   <div class="split">
     <div class="l">
       <p class="logo">HAC</p>
-      <p>北大AIサークル</p>
     </div>
     <div class="r">
       <dl>
-        <div><dt>主催</dt><dd>北大AIサークル HAC</dd></div>
+        <div><dt>主催</dt><dd>HAC</dd></div>
         <div><dt>共催</dt><dd>OpenAI Student Collective 北海道大学 Campus Lead</dd></div>
       </dl>
     </div>
   </div>
-  <p class="copy">© 2026 北大AIサークル HAC</p>
+  <p class="copy">© 2026 HAC</p>
 </footer>
 
 <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
