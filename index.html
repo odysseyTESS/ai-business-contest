@@ -166,6 +166,7 @@ section{padding-block:96px}
 .worry-art{width:100%;max-width:320px;aspect-ratio:5/4;display:grid;place-items:center;position:relative}
 .worry-art::before{content:"";position:absolute;inset:8% 12%;border-radius:48% 52% 45% 55%/55% 45% 55% 45%;background:var(--blob)}
 .worry-art svg{position:relative;width:88%;height:auto}
+.worry-art img{position:absolute;inset:2% 4%;width:92%;height:96%;object-fit:contain}
 .worry p{font-weight:900;font-size:clamp(17px,1.9vw,19px);line-height:1.7;word-break:auto-phrase}
 @media (max-width:720px){.worries{grid-template-columns:1fr;gap:36px}.worry-art{max-width:240px}}
 .answer{margin-top:64px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
@@ -1040,43 +1041,19 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:44px;bac
     <div class="worries">
       <div class="worry">
         <div class="worry-art" style="--blob:#CFEAF6">
-          <svg viewBox="0 0 200 160" aria-hidden="true">
-            <rect x="96" y="30" width="8" height="112" rx="3" fill="#111"/>
-            <path d="M104 38h54l14 12-14 12h-54z" fill="#FF701E" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M96 70H44L30 82l14 12h52z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M84 142h32" stroke="#111" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="52" cy="112" r="11" fill="#FFD9C2" stroke="#111" stroke-width="3.5"/>
-            <path d="M41 110c0-9 22-11 22 0" fill="#111"/>
-            <path d="M36 150c0-18 7-25 16-25s16 7 16 25" fill="#364FC7" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
-            <text x="150" y="104" font-family="Dela Gothic One,sans-serif" font-size="30" fill="#111">?</text>
-            <text x="168" y="86" font-family="Dela Gothic One,sans-serif" font-size="20" fill="#FF701E">?</text>
-          </svg>
+          <img src="assets/worry-1.webp" alt="分かれ道で迷う学生のイラスト" width="640" loading="lazy" decoding="async">
         </div>
         <p>何か頑張りたいけど、<br>何をすればいいか分からない…</p>
       </div>
       <div class="worry">
         <div class="worry-art" style="--blob:#FFE0CE">
-          <svg viewBox="0 0 200 160" aria-hidden="true">
-            <path d="M100 22l44 16v34c0 30-20 50-44 60-24-10-44-30-44-60V38z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-dasharray="10 8"/>
-            <text x="100" y="98" text-anchor="middle" font-family="Dela Gothic One,sans-serif" font-size="46" fill="#FF701E">?</text>
-            <path d="M160 36l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#FFC53D" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M40 104l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#9FD6ED" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
-          </svg>
+          <img src="assets/worry-2.webp" alt="履歴書を前に考え込む学生のイラスト" width="640" loading="lazy" decoding="async">
         </div>
         <p>「これが自分の武器」と<br>言えるものがない…</p>
       </div>
       <div class="worry">
         <div class="worry-art" style="--blob:#FFF0B8">
-          <svg viewBox="0 0 200 160" aria-hidden="true">
-            <rect x="30" y="30" width="104" height="70" rx="6" fill="#fff" stroke="#111" stroke-width="4"/>
-            <rect x="30" y="30" width="104" height="12" rx="4" fill="#FF701E" stroke="#111" stroke-width="4"/>
-            <path d="M62 60l-10 10 10 10M102 60l10 10-10 10M88 56l-12 28" fill="none" stroke="#364FC7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M18 108h128l-8 10H26z" fill="#111"/>
-            <circle cx="160" cy="84" r="12" fill="#FFD9C2" stroke="#111" stroke-width="3.5"/>
-            <path d="M148 82c0-10 24-12 24 0" fill="#111"/>
-            <path d="M176 76c3 4 3 8 0 10-3-2-3-6 0-10z" fill="#9FD6ED" stroke="#111" stroke-width="2"/>
-            <path d="M143 150c0-22 8-30 17-30s17 8 17 30" fill="#FF701E" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
-          </svg>
+          <img src="assets/worry-3.webp" alt="パソコンのコードに焦る学生のイラスト" width="640" loading="lazy" decoding="async">
         </div>
         <p>AIでアプリを作りたいけど、<br>プログラミングは難しそう…</p>
       </div>
