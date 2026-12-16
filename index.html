@@ -1098,7 +1098,21 @@ footer{background:var(--ink);color:#bbb;text-align:left;font-family:"Noto Sans J
 .vB .bnv-rows li{border-bottom:1px solid rgba(17,17,17,.1);padding:18px 16px}.vB .bnv-rows li:last-child{border-bottom:0}
 @media (max-width:720px){.vB .tk-top{padding:0 18px}.vB .tk-p{font-size:22px}}
 .bnv .bnv-head .hl{background:linear-gradient(transparent 60%,#FFD27A 60%);padding:0 4px}
+
+/* ===== オープニング演出（初回訪問のみ） ===== */
+html.i2 .hero .pol{opacity:0;animation:istick .45s cubic-bezier(.3,1.5,.5,1) forwards}
+html.i2 .hero .pol.p1{animation-delay:.1s}html.i2 .hero .pol.p2{animation-delay:.22s}html.i2 .hero .pol.p3{animation-delay:.34s}html.i2 .hero .pol.p4{animation-delay:.46s}html.i2 .hero .pol.p5{animation-delay:.58s}html.i2 .hero .pol.p6{animation-delay:.7s}html.i2 .hero .pol.p7{animation-delay:.82s}html.i2 .hero .pol.p8{animation-delay:.94s}
+html.i2 .hero .bunting{animation:iflag .8s .2s ease-out both}
+html.i2 .hero .logo{opacity:0;animation:ilogo .6s 1.05s cubic-bezier(.3,1.6,.5,1) forwards}
+html.i2 .hero-in>*:not(.logo){opacity:0;animation:iup .5s forwards}
+html.i2 .hero-target{animation-delay:.9s!important}html.i2 .hero-benefits{animation-delay:1.35s!important}html.i2 .date-card{animation-delay:1.5s!important}html.i2 .hero-cta{animation-delay:1.65s!important}
+html.i2 .nav{opacity:0;animation:iup .5s 1.6s forwards}
+@keyframes istick{from{opacity:0;scale:1.5}to{opacity:1;scale:1}}
+@keyframes iflag{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes ilogo{from{opacity:0;scale:.5}to{opacity:1;scale:1}}
+@keyframes iup{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 </style>
+<script>(function(){try{if(localStorage.getItem("aibc-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;localStorage.setItem("aibc-intro","1")}catch(e){return}var h=document.documentElement;h.classList.add("i2");setTimeout(function(){h.classList.remove("i2")},2600)})();</script>
 </head>
 <body>
 <header class="nav">
