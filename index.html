@@ -838,6 +838,11 @@ footer a{color:#C9D2DA}
 .sv-donut b small{font-size:.5em;margin-left:1px}
 .sv-ev-note{font-size:11px;font-weight:500;opacity:.9;margin-top:6px;line-height:1.6}
 @media (max-width:720px){.sv-ev{padding:26px 14px 20px}.sv-ev-p{font-size:14px}.sv-donuts{gap:10px}}
+
+/* チェックをGeekSalonと同じ「丸からはみ出す線のチェック」に */
+.sv-list .sv-check{width:26px;height:26px;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF701E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.8 10A10 10 0 1 1 17 3.34'/%3E%3Cpath d='m9 11 3 3L22 4'/%3E%3C/svg%3E") center/contain no-repeat;margin-top:1px}
+.sv-list .sv-check::after{content:none}
+@media (max-width:720px){.sv-list .sv-check{width:24px;height:24px}}
 </style>
 </head>
 <body>
@@ -954,7 +959,7 @@ footer a{color:#C9D2DA}
     <h3 class="sv-title">その悩み、<br><span class="sv-name">AIビギナーズコンテスト</span>なら<br>解決できます！</h3>
     <ul class="sv-list">
       <li><i class="sv-check" aria-hidden="true"></i><b>2日間で、AIオリジナルアプリを<em>作り切れる</em></b></li>
-      <li><i class="sv-check" aria-hidden="true"></i><b>自己理解ワークショップを通して、<em>自分だけのアイデアが見つかる</em></b></li>
+      <li><i class="sv-check" aria-hidden="true"></i><b>自己理解ワークショップを通して、<br><em>自分だけのアイデアが見つかる</em></b></li>
       <li><i class="sv-check" aria-hidden="true"></i><b>北大OpenAIアンバサダーやAIビジコン優勝者に、<em>いつでも質問できる</em></b></li>
     </ul>
     <div class="sv-ev">
