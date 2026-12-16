@@ -1034,6 +1034,19 @@ footer{background:var(--ink);color:#bbb;text-align:left;font-family:"Noto Sans J
 .vnav-btn:disabled{opacity:.35;cursor:default}
 .voice-sec .vcap{margin-top:18px}
 @media (max-width:720px){.vcards{gap:12px;padding:4px 20px 10px}.vcard{flex-basis:82%}.vnav{justify-content:center}}
+/* スマホでアドレスバー／ツールバーが出入りしたときのカクつき対策
+   ・ナビは sticky（スクロールのたびに位置を計算）ではなく fixed にして、ヒーローの重なりは同じに保つ
+   ・ナビと下部ボタンを独立したレイヤーにして、画面の高さが変わっても再描画させない */
+.nav,.fixed-cta{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.nav{transform:translate3d(0,0,0)}
+.fixed-cta{will-change:transform}
+.fixed-cta:not(.hide){transform:translate3d(0,0,0)}
+.fixed-cta-btn{box-shadow:0 6px 14px rgba(255,112,30,.3)}
+@media (max-width:720px){
+  .nav{position:fixed;top:0;left:0;right:0;padding-top:calc(12px + env(safe-area-inset-top,0px))}
+  .hero{margin-top:-7px}
+  .nav-menu{max-height:calc(100svh - 96px);overflow-y:auto;overscroll-behavior:contain}
+}
 </style>
 </head>
 <body>
