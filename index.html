@@ -937,6 +937,19 @@ section[id]{scroll-margin-top:96px}
 .people-sec .insta-link svg{width:18px;height:18px;flex:none}
 .people-sec .insta-link:hover{color:var(--ink)}
 .people-sec .insta-link:hover span{text-decoration:underline;text-underline-offset:3px}
+/* 参加者の声：全体のトーン（Noto・黒＋オレンジ・細い線のカード）に統一 */
+.voice-sec{background:#fff;border-top:0;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+.voice-sec .sec-title{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:clamp(22px,2.6vw,30px);line-height:1.6;color:var(--ink);-webkit-text-stroke:0;text-shadow:none}
+.voice-sec .eyebrow{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:13px;letter-spacing:.18em;color:var(--orange)}
+.voice-sec .about-lead{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:500;color:#444}
+.voice-sec .vnums div{background:var(--cream);border:0;border-radius:16px;box-shadow:none;padding:22px 16px}
+.voice-sec .vnums b{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:18px;color:var(--ink)}
+.voice-sec .vnums b i{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:44px;color:var(--orange)}
+.voice-sec .vnums span{font-weight:700;font-size:13.5px;color:#555;line-height:1.6}
+.voice-sec .quotes blockquote{background:#fff;border:1px solid rgba(17,17,17,.12);border-radius:16px;box-shadow:none;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:700;font-size:15px;color:var(--ink);padding:18px 20px}
+.voice-sec .quotes blockquote::before{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:28px;color:var(--orange);margin-bottom:0}
+.voice-sec .vcap{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:500;color:#777}
+@media (max-width:720px){.voice-sec .vnums{gap:12px}.voice-sec .vnums b i{font-size:38px}}
 </style>
 </head>
 <body>
@@ -1226,12 +1239,12 @@ section[id]{scroll-margin-top:96px}
   <div class="wrap">
     <div class="head">
       <span class="eyebrow">VOICE</span>
-      <h2 class="sec-title">前回の参加者の声</h2>
+      <h2 class="sec-title">参加者の声</h2>
       <p class="about-lead"><span><span class="ph">2026年10月の</span><span class="ph">「AIビギナーズコンテスト」</span><span class="ph">参加後アンケートから</span></span></p>
     </div>
     <div class="vnums">
-      <div><b><i>9</i>／10名</b><span>満足度が5段階で4以上</span></div>
-      <div><b><i>8</i>／10名</b><span>AIを使って、アプリや作品を形にできた</span></div>
+      <div><b><i>9</i>／10名</b><span><span class="ph">満足度が</span><span class="ph">5段階で4以上</span></span></div>
+      <div><b><i>8</i>／10名</b><span><span class="ph">AIを使って、</span><span class="ph">アプリや作品を</span><span class="ph">形にできた</span></span></div>
     </div>
     <div class="quotes">
       <blockquote>楽しみながら自信を持てる</blockquote>
