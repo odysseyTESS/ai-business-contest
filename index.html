@@ -796,6 +796,15 @@ footer a{color:#C9D2DA}
   .sv-facts small,.sv-facts b{white-space:nowrap}
   .sv-facts span{text-align:left;font-size:11px}
 }
+
+/* 解決：モヤモヤの繰り返しをやめ、ベネフィットを箇条書き1行ずつに */
+.sv-list{max-width:720px;gap:0;background:#fff;border:var(--line);border-radius:22px;box-shadow:0 6px 0 var(--ink);padding:10px 28px}
+.sv-list li{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 0}
+.sv-list li+li{border-top:2px dashed rgba(17,17,17,.18)}
+.sv-list li b{font-weight:900;font-size:clamp(16px,1.9vw,20px);line-height:1.55;word-break:auto-phrase}
+.sv-list li em{font-style:normal;background:linear-gradient(transparent 58%,#FFD27A 58%);padding:0 2px}
+.sv-check{margin-top:0}
+@media (max-width:720px){.sv-list{padding:4px 16px}.sv-list li{gap:12px;padding:14px 0}.sv-list li b{font-size:15px}}
 </style>
 </head>
 <body>
@@ -911,21 +920,9 @@ footer a{color:#C9D2DA}
   <div class="wrap solve-in">
     <h3 class="sv-title"><span class="sv-pre">大学生限定・知識ゼロから参加できる</span><span class="b">AIビギナーズコンテスト</span>なら<br><span class="o">解決できます！</span></h3>
     <ul class="sv-list">
-      <li class="sv-row">
-        <div class="sv-worry"><span class="sv-thumb" style="--blob:#CFEAF6"><img src="assets/worry-1.webp" alt="" width="640" loading="lazy" decoding="async"></span><p>何か頑張りたいけど、<br>何をすればいいか分からない…</p></div>
-        <span class="sv-arrow" aria-hidden="true"></span>
-        <div class="sv-answer"><i class="sv-check" aria-hidden="true"></i><div><b>「2日間でアプリを1つ作りきる」<br>はっきりしたゴールがある</b><span>初日にチームを組み、2日目の夕方に発表。やることが決まっているから、迷わず走りきれます。</span></div></div>
-      </li>
-      <li class="sv-row">
-        <div class="sv-worry"><span class="sv-thumb" style="--blob:#FFE0CE"><img src="assets/worry-2.webp?v=2" alt="" width="640" loading="lazy" decoding="async"></span><p>「これが自分の武器」と<br>言えるものがない…</p></div>
-        <span class="sv-arrow" aria-hidden="true"></span>
-        <div class="sv-answer"><i class="sv-check" aria-hidden="true"></i><div><b>自分で作ったAIアプリが、<br>そのまま「武器」になる</b><span>企画から発表までチームで作りきった経験は、就活やこの先の挑戦で語れる実績になります。</span></div></div>
-      </li>
-      <li class="sv-row">
-        <div class="sv-worry"><span class="sv-thumb" style="--blob:#FFF0B8"><img src="assets/worry-3.webp" alt="" width="640" loading="lazy" decoding="async"></span><p>AIでアプリを作りたいけど、<br>プログラミングは難しそう…</p></div>
-        <span class="sv-arrow" aria-hidden="true"></span>
-        <div class="sv-answer"><i class="sv-check" aria-hidden="true"></i><div><b>プログラミング経験<br>ゼロでOK</b><span>現役AIエンジニアがAIの基礎から教え、メンターが2日間そばでサポート。ChatGPT有料プランも全員に無料提供します。</span></div></div>
-      </li>
+      <li><i class="sv-check" aria-hidden="true"></i><b>2日間で、AIアプリを<em>1つ作りきれる</em></b></li>
+      <li><i class="sv-check" aria-hidden="true"></i><b>作ったアプリが、就活でも語れる<em>「武器」になる</em></b></li>
+      <li><i class="sv-check" aria-hidden="true"></i><b>プログラミング経験ゼロでも、<em>メンターがそばでサポート</em></b></li>
     </ul>
     <div class="sv-ok">
       <p class="sv-ok-h">1人参加・文系でも大丈夫！</p>
