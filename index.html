@@ -996,6 +996,25 @@ section[id]{scroll-margin-top:96px}
 .entry .alt{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:500;font-size:13px;color:#666}
 .entry .alt a{color:#666;text-underline-offset:3px}
 @media (max-width:720px){.entry-in > p:not(.alt){font-size:14px}.entry .steps li{font-size:14px;padding:14px 16px 14px 54px}.entry .steps li::before{left:14px}}
+/* フッター：全体のトーン（Noto・黒地＋オレンジ1色・細い線） */
+footer{background:var(--ink);color:#bbb;text-align:left;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;padding-top:56px}
+.fo2{display:flex;flex-direction:column;gap:28px;max-width:1080px}
+.fo2-top{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap}
+.fo2-brand b{display:block;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:20px;color:#fff;letter-spacing:.02em}
+.fo2-brand b .o{color:var(--orange)}
+.fo2-brand p{margin:10px 0 0;font-size:13px;line-height:1.8;color:#aaa;font-weight:400}
+.fo2-links{display:flex;flex-wrap:wrap;gap:10px 24px;padding-top:4px}
+.fo2-links a{color:#ddd;text-decoration:none;font-size:13.5px;font-weight:700}
+.fo2-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.fo2-org{margin:0;padding:20px 0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;gap:10px 36px}
+.fo2-org div{display:flex;align-items:center;gap:12px}
+.fo2-org dt{font-size:11.5px;font-weight:700;color:var(--orange);letter-spacing:.06em}
+.fo2-org dd{margin:0;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#ddd}
+.fo2-ig{display:inline-flex;color:#ddd}
+.fo2-ig:hover{color:#fff}
+.fo2-ig svg{width:16px;height:16px}
+.fo2-copy{font-size:12px;color:#888;font-weight:400}
+@media (max-width:720px){footer{padding-top:44px}.fo2{gap:24px}.fo2-top{flex-direction:column;gap:20px}.fo2-links{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}.fo2-org{flex-direction:column;gap:12px}.fo2-org div{align-items:flex-start}.fo2-org dt{min-width:4.5em;padding-top:2px}}
 </style>
 </head>
 <body>
@@ -1353,10 +1372,22 @@ section[id]{scroll-margin-top:96px}
 </main>
 
 <footer>
-  <div class="wrap fo">
-    <b>AIビギナーズコンテスト</b>
-    <span>主催：HAC（<a href="https://www.instagram.com/hokudai_ai_circle/" target="_blank" rel="noopener">Instagram</a>）　共催：OpenAI Student Collective 北海道大学 Campus Lead　会場協力：株式会社HAJエンパワーメント</span>
-    <span>© 2026 HAC</span>
+  <div class="wrap fo2">
+    <div class="fo2-top">
+      <div class="fo2-brand">
+        <b><span class="o">AI</span>ビギナーズコンテスト</b>
+        <p>2027年1月8日（金）・9日（土）<br>ジョブキタビル8階（札幌市中央区南1条西6丁目20-1）</p>
+      </div>
+      <nav class="fo2-links" aria-label="フッターリンク">
+        <a href="#worries">解決する課題</a><a href="#about">特徴</a><a href="#price">参加費・開催概要</a><a href="#faq">よくある質問</a><a href="#entry">申し込む</a>
+      </nav>
+    </div>
+    <dl class="fo2-org">
+      <div><dt>主催</dt><dd>北大AIサークル HAC<a class="fo2-ig" href="https://www.instagram.com/hokudai_ai_circle/" target="_blank" rel="noopener" aria-label="HACのInstagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg></a></dd></div>
+      <div><dt>共催</dt><dd>OpenAI Student Collective 北海道大学 Campus Lead</dd></div>
+      <div><dt>会場協力</dt><dd>株式会社HAJエンパワーメント</dd></div>
+    </dl>
+    <small class="fo2-copy">© 2026 HAC</small>
   </div>
 </footer>
 
