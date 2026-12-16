@@ -843,6 +843,18 @@ footer a{color:#C9D2DA}
 .sv-list .sv-check{width:26px;height:26px;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF701E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.8 10A10 10 0 1 1 17 3.34'/%3E%3Cpath d='m9 11 3 3L22 4'/%3E%3C/svg%3E") center/contain no-repeat;margin-top:1px}
 .sv-list .sv-check::after{content:none}
 @media (max-width:720px){.sv-list .sv-check{width:24px;height:24px}}
+
+/* エビデンスは控えめに：背景なし・小さめ・落ち着いた色 */
+.sv-ev{background:none;color:var(--ink);padding:8px 0 0;gap:8px;max-width:640px}
+.sv-ev-h{font-weight:700;font-size:clamp(15px,1.6vw,17px);color:#333}
+.sv-ev-p{font-weight:500;font-size:13px;line-height:1.75;color:var(--muted)}
+.sv-donuts{gap:20px;margin-top:4px}
+.sv-donut{width:clamp(84px,9vw,100px);background:conic-gradient(var(--orange) calc(var(--v)*1%),rgba(17,17,17,.1) 0)}
+.sv-donut::before{inset:7px;background:var(--cream)}
+.sv-donut span{font-size:10.5px;color:var(--muted)}
+.sv-donut b{font-size:clamp(20px,2.2vw,24px);color:#333}
+.sv-ev-note{font-size:10.5px;color:var(--muted);opacity:1;margin-top:2px}
+@media (max-width:720px){.sv-ev{padding:4px 0 0}.sv-ev-p{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -962,6 +974,15 @@ footer a{color:#C9D2DA}
       <li><i class="sv-check" aria-hidden="true"></i><b>自己理解ワークショップを通して、<br><em>自分だけのアイデアが見つかる</em></b></li>
       <li><i class="sv-check" aria-hidden="true"></i><b>北大OpenAIアンバサダーやAIビジコン優勝者に、<em>いつでも質問できる</em></b></li>
     </ul>
+    <div class="sv-ev">
+      <p class="sv-ev-h">プログラミング未経験でも大丈夫！</p>
+      <p class="sv-ev-p"><span class="ph">前回の参加者の約9割が</span><span class="ph">プログラミング未経験。</span><span class="ph">初めてでも、メンターや仲間と一緒に</span><span class="ph">2日間走りきれます。</span></p>
+      <ul class="sv-donuts">
+        <li style="--v:91"><div class="sv-donut"><span>未経験者</span><b>91<small>%</small></b></div></li>
+        <li style="--v:92"><div class="sv-donut"><span>満足度</span><b>4.6<small>/5</small></b></div></li>
+      </ul>
+      <p class="sv-ev-note">※2026年10月開催の前回大会の参加者より</p>
+    </div>
     <a class="btn orange" href="#entry">参加を申し込む →</a>
   </div>
 </section>
