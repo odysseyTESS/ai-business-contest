@@ -931,6 +931,8 @@ footer{padding-bottom:96px}
 .partners-sec .partner{background:#fff;border:1px solid rgba(17,17,17,.12);border-radius:16px;box-shadow:none}
 .partners-sec .partner.tbd{border:1.5px dashed rgba(17,17,17,.25);background:transparent;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:700;color:var(--muted)}
 @media (min-width:721px){.partners-sec .partners{grid-template-columns:repeat(2,minmax(0,1fr));max-width:600px}}
+/* メニューからのジャンプ時に見出しが固定ナビに隠れないように */
+section[id]{scroll-margin-top:96px}
 </style>
 </head>
 <body>
@@ -943,7 +945,7 @@ footer{padding-bottom:96px}
     <button class="nav-burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
   </div>
   <nav class="nav-menu" id="nav-menu" aria-label="メニュー" hidden>
-    <a href="#about">特徴</a><a href="#price">参加費・開催概要</a><a href="#faq">よくある質問</a><a class="nav-menu-cta" href="#entry">参加を申し込む →</a>
+    <a href="#worries">AIビギナーズコンテストが解決する課題</a><a href="#about">特徴</a><a href="#price">参加費・開催概要</a><a href="#faq">よくある質問</a><a class="nav-menu-cta" href="#entry">参加を申し込む →</a>
   </nav>
 </header>
 
@@ -1016,7 +1018,7 @@ footer{padding-bottom:96px}
 </section>
 
 <!-- ===== WORRIES ===== -->
-<section class="worries-sec">
+<section id="worries" class="worries-sec">
   <div class="wrap">
     <div class="head">
       <h2 class="sec-title one-line">こんな<span class="o">モヤモヤ</span>、ありませんか？</h2>
