@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+JP:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
 <style>
 /* 型は前回（2026年10月）の AIビギナーズコンテストの LP（https://ai-beginners-contest.pages.dev/）。CSS はそのまま借り、1月版で足した部品は最後にまとめた。 */
 :root{
@@ -978,6 +978,9 @@ section[id]{scroll-margin-top:96px}
 @media (max-width:720px){#faq .faq summary{font-size:15px;padding:16px 46px 16px 16px}#faq .faq .a{padding:0 16px 18px 42px;font-size:14px}#faq .faq .a::before{left:16px}#faq .faq summary::after{right:18px}}
 /* 解決セクション：1つ目の項目がスマホで折り返さないよう、画面幅に合わせて文字を縮める（3項目とも同じサイズ） */
 @media (max-width:720px){.sv-list li b{font-size:min(16px,calc((100vw - 86px) / 19.8))}}
+/* 4つの特徴：説明文は小さめ・細め */
+#about .feature-card p{font-size:14px;font-weight:400;line-height:1.9;color:#555}
+@media (max-width:720px){#about .feature-card p{font-size:13px}}
 </style>
 </head>
 <body>
