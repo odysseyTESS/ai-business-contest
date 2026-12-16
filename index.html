@@ -824,6 +824,20 @@ footer a{color:#C9D2DA}
 .sv-list .sv-check{width:26px;height:26px;margin-top:2px;background:none;border:3px solid var(--orange)}
 .sv-list .sv-check::after{left:7px;top:1px;width:7px;height:13px;border-color:var(--orange);border-width:0 3px 3px 0}
 @media (max-width:720px){.sv-list{gap:18px;padding:0 4px}.sv-list li b{font-size:16px}.sv-list .sv-check{width:24px;height:24px}.sv-list .sv-check::after{left:6px;top:1px;width:6px;height:12px}}
+
+/* 解決：前回大会のエビデンス（GeekSalonの「文系や未経験でも大丈夫！」型） */
+.sv-ev{width:100%;max-width:760px;background:var(--orange);color:#fff;border-radius:24px;padding:32px 24px 26px;display:flex;flex-direction:column;align-items:center;gap:12px;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+.sv-ev-h{font-weight:900;font-size:clamp(20px,2.4vw,26px)}
+.sv-ev-p{font-weight:700;font-size:15px;line-height:1.8;max-width:30em}
+.sv-donuts{list-style:none;margin:10px 0 0;padding:0;display:flex;justify-content:center;gap:clamp(14px,3vw,36px)}
+.sv-donut{position:relative;width:clamp(96px,16vw,150px);aspect-ratio:1;border-radius:50%;background:conic-gradient(#FFD27A calc(var(--v)*1%),rgba(255,255,255,.9) 0);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sv-donut::before{content:"";position:absolute;inset:clamp(11px,1.6vw,16px);border-radius:50%;background:var(--orange)}
+.sv-donut>*{position:relative}
+.sv-donut span{font-weight:700;font-size:clamp(10px,1.2vw,13px);line-height:1.35}
+.sv-donut b{font-weight:900;font-size:clamp(24px,3.4vw,36px);line-height:1.1}
+.sv-donut b small{font-size:.5em;margin-left:1px}
+.sv-ev-note{font-size:11px;font-weight:500;opacity:.9;margin-top:6px;line-height:1.6}
+@media (max-width:720px){.sv-ev{padding:26px 14px 20px}.sv-ev-p{font-size:14px}.sv-donuts{gap:10px}}
 </style>
 </head>
 <body>
@@ -943,14 +957,15 @@ footer a{color:#C9D2DA}
       <li><i class="sv-check" aria-hidden="true"></i><b>自己理解ワークショップを通して、<em>自分だけのアイデアが見つかる</em></b></li>
       <li><i class="sv-check" aria-hidden="true"></i><b>北大OpenAIアンバサダーやAIビジコン優勝者に、<em>いつでも質問できる</em></b></li>
     </ul>
-    <div class="sv-ok">
-      <p class="sv-ok-h">1人参加・文系でも大丈夫！</p>
-      <p class="sv-ok-p"><span class="ph">参加者は全員はじめまして。</span><span class="ph">当日チームを組んで、</span><span class="ph">アプリ制作まで一緒に進めます。</span></p>
-      <ul class="sv-facts">
-        <li><small>対象</small><b>大学生</b><span>文理・大学・学年不問</span></li>
-        <li><small>参加費</small><b>3,000<em>円</em></b><span>ワークショップ・ChatGPT有料プラン込み</span></li>
-        <li><small>定員</small><b>40<em>名</em></b><span>締切 2027年1月5日（火）</span></li>
+    <div class="sv-ev">
+      <p class="sv-ev-h">プログラミング未経験でも大丈夫！</p>
+      <p class="sv-ev-p"><span class="ph">前回の参加者の約9割が</span><span class="ph">プログラミング未経験。</span><span class="ph">それでも8割の人が、</span><span class="ph">2日間でAIを使って</span><span class="ph">アプリを形にできました。</span></p>
+      <ul class="sv-donuts">
+        <li style="--v:91"><div class="sv-donut"><span>未経験者</span><b>91<small>%</small></b></div></li>
+        <li style="--v:80"><div class="sv-donut"><span>アプリを<br>形にできた</span><b>80<small>%</small></b></div></li>
+        <li style="--v:92"><div class="sv-donut"><span>満足度</span><b>4.6<small>/5</small></b></div></li>
       </ul>
+      <p class="sv-ev-note">※2026年10月開催の前回大会。申し込みフォーム（11名）と参加後アンケート（10名）の回答より</p>
     </div>
     <a class="btn orange" href="#entry">参加を申し込む →</a>
   </div>
