@@ -1051,6 +1051,17 @@ footer{background:var(--ink);color:#bbb;text-align:left;font-family:"Noto Sans J
 }
 /* スマホ：バーの出入りで固定要素が置き直されるときの描き直しを軽くする（ぼかし影をなくす） */
 @media (max-width:720px){.nav-in{box-shadow:none}.fixed-cta-btn{box-shadow:none}.fixed-cta{transition:opacity .25s}.fixed-cta.hide{transform:none}}
+/* コルクボードのメモ：説明文 → 初心者でも安心の4つのポイント */
+.mp-label{margin:0 0 10px;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:13.5px;color:var(--orange);letter-spacing:.04em}
+.mp{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+.mp li{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px dashed rgba(17,17,17,.18)}
+.mp li:first-child{border-top:0;padding-top:2px}
+.mp-ic{flex:none;width:40px;height:40px;border-radius:50%;background:#FFF1E2;display:grid;place-items:center}
+.mp-ic svg{width:21px;height:21px;fill:none;stroke:var(--orange);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mp-t{display:flex;flex-direction:column;gap:2px}
+.mp-t b{font-weight:900;font-size:15.5px;line-height:1.5;color:#111}
+.mp-t small{font-weight:500;font-size:12.5px;line-height:1.7;color:#555}
+@media (min-width:721px){.mp-t b{font-size:16.5px}.mp-t small{font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -1124,7 +1135,8 @@ footer{background:var(--ink);color:#bbb;text-align:left;font-family:"Noto Sans J
     <div class="moodA">
       <div class="moodA-text notice">
         <h2 class="sec-title">文化祭の準備<br>みたいな、<span class="hl">2日間。</span></h2>
-        <p class="moodA-lead"><span><span class="ph">机を寄せて、</span><span class="ph">ひとつの画面をのぞき込む。</span></span><span><span class="ph">動いた瞬間、</span><span class="ph">みんなで声を上げる。</span></span><span><span class="ph">そんな空気の中で、</span><span class="ph">アプリを作ります。</span></span></p>
+        <p class="mp-label">初心者でも安心の4つのポイント</p>
+        <ul class="mp"><li><span class="mp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><span class="mp-t"><b><span class="ph">ChatGPT有料プラン</span> <span class="ph">3,000円分を</span><span class="ph">全員に無料配布</span></b><small>参加費と同じ3,000円分。最新のAIを使って開発できるので、実質0円で参加できます。</small></span></li><li><span class="mp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8"/><path d="M18 2H6v7a6 6 0 0 0 12 0z"/></svg></span><span class="mp-t"><b>楽しく学べて賞品もGET</b><small>2日間で作ったアプリを、起業家・経営者の前で発表。優勝チームには賞品があります。</small></span></li><li><span class="mp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m10 7 5 3-5 3z"/></svg></span><span class="mp-t"><b>AIワークショップ</b><small>1日目に、AIでアプリをつくるワークショップがあります。AIに詳しくなくても大丈夫。</small></span></li><li><span class="mp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg></span><span class="mp-t"><b>昼食・軽食・ドリンクつき</b><small>ドリンク・軽食・昼食はすべて参加費に込み。開発に集中できます。</small></span></li></ul>
       </div>
       <div class="mood-grid">
       <figure class="g-ph"><img src="photos/ev-8955-960.webp" alt="会場いっぱいに机を並べ、チームごとに開発を進める参加者たち（2026年10月）" loading="lazy" decoding="async"></figure>
