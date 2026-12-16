@@ -950,6 +950,19 @@ section[id]{scroll-margin-top:96px}
 .voice-sec .quotes blockquote::before{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:28px;color:var(--orange);margin-bottom:0}
 .voice-sec .vcap{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:500;color:#777}
 @media (max-width:720px){.voice-sec .vnums{gap:12px}.voice-sec .vnums b i{font-size:38px}}
+/* 参加者の声：カード型（見出し＝ひとことで言うと／本文／自信の変化／イニシャル・所属） */
+.vcards{list-style:none;margin:0 auto;padding:0;max-width:1040px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.vcard{background:#fff;border:1px solid rgba(17,17,17,.12);border-radius:16px;padding:24px 24px 20px;display:flex;flex-direction:column;gap:12px;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+.vcard-h{margin:0;font-weight:900;font-size:17px;line-height:1.6;color:var(--ink)}
+.vcard-b small{display:block;font-size:11.5px;font-weight:700;color:#999;letter-spacing:.04em;margin-bottom:2px}
+.vcard-b{margin:0;font-weight:500;font-size:14px;line-height:1.85;color:#444}
+.vcard-conf{margin:0;align-self:flex-start;display:inline-flex;align-items:baseline;gap:6px;background:var(--cream);border-radius:999px;padding:5px 14px;font-weight:700;font-size:12.5px;color:#555}
+.vcard-conf b{font-weight:900;font-size:15px;color:var(--ink)}
+.vcard-conf b.o{color:var(--orange)}
+.vcard-conf small{font-size:11px;color:#888;font-weight:500}
+.vcard-who{margin:auto 0 0;padding-top:14px;border-top:1px solid rgba(17,17,17,.08);display:flex;align-items:baseline;gap:10px;font-size:13px;color:#666;font-weight:500}
+.vcard-who b{font-weight:900;font-size:14px;color:var(--ink)}
+@media (max-width:720px){.vcards{grid-template-columns:1fr;gap:12px}.vcard{padding:20px 18px 16px}.vcard-h{font-size:16px}}
 </style>
 </head>
 <body>
@@ -1167,7 +1180,6 @@ section[id]{scroll-margin-top:96px}
         <div class="host-id">
           <span class="eyebrow">企画・運営</span>
           <h3>深澤 宙偉</h3>
-          <p class="host-role">運営責任者・メンター</p>
         </div>
       </div>
       <div class="host-bottom">
@@ -1240,21 +1252,35 @@ section[id]{scroll-margin-top:96px}
     <div class="head">
       <span class="eyebrow">VOICE</span>
       <h2 class="sec-title">参加者の声</h2>
-      <p class="about-lead"><span><span class="ph">2026年10月の</span><span class="ph">「AIビギナーズコンテスト」</span><span class="ph">参加後アンケートから</span></span></p>
+      <p class="about-lead"><span><span class="ph">文系も理系も、</span><span class="ph">プログラミング未経験も。</span><span class="ph">前回の参加者が、</span><span class="ph">アンケートに書いてくれた言葉です。</span></span></p>
     </div>
-    <div class="vnums">
-      <div><b><i>9</i>／10名</b><span><span class="ph">満足度が</span><span class="ph">5段階で4以上</span></span></div>
-      <div><b><i>8</i>／10名</b><span><span class="ph">AIを使って、</span><span class="ph">アプリや作品を</span><span class="ph">形にできた</span></span></div>
-    </div>
-    <div class="quotes">
-      <blockquote>楽しみながら自信を持てる</blockquote>
-      <blockquote>AIを使って上手でなくても実際に何か物を作れるイベント</blockquote>
-      <blockquote>アプリまじで作れるのかよ</blockquote>
-      <blockquote>メンターとの相談がとてもよかった</blockquote>
-      <blockquote>未経験初心者がアイデアから形にする、そしてそれの価値プレゼン</blockquote>
-      <blockquote>周りの人がクオリティの高いアプリを開発していたこと。</blockquote>
-    </div>
-    <p class="vcap">回答10名（運営にかかわった2名を含みます）。回答の言葉をそのまま載せています。</p>
+    <ul class="vcards">
+      <li class="vcard">
+        <p class="vcard-h">「楽しみながら自信を持てる」</p>
+        <p class="vcard-b"><small>一番印象に残ったこと</small>アプリまじで作れるのかよ</p>
+        <p class="vcard-conf">AIでものをつくる自信 <b>1</b><span aria-hidden="true">→</span><b class="o">4</b><small>（5段階）</small></p>
+        <p class="vcard-who"><b>K.F</b><span>札幌医科大学 医学部4年</span></p>
+      </li>
+      <li class="vcard">
+        <p class="vcard-h">「自分の意思を持つのに最適なイベント。何がしたいかを持つのがとても重要」</p>
+        <p class="vcard-b"><small>一番印象に残ったこと</small>ペルソナや目的などの部分を、自分でしっかり持っていないと良いものはできないし、AIの知らない機能もたくさんあって難しかった。</p>
+        <p class="vcard-conf">AIでものをつくる自信 <b>2</b><span aria-hidden="true">→</span><b class="o">4</b><small>（5段階）</small></p>
+        <p class="vcard-who"><b>K.K</b><span>北海道大学 経済学部3年</span></p>
+      </li>
+      <li class="vcard">
+        <p class="vcard-h">「AIを使って上手でなくても実際に何か物を作れるイベント」</p>
+        <p class="vcard-b"><small>一番印象に残ったこと</small>オンリーワンを目指す事の難しさ</p>
+        <p class="vcard-conf">AIでものをつくる自信 <b>2</b><span aria-hidden="true">→</span><b class="o">3</b><small>（5段階）</small></p>
+        <p class="vcard-who"><b>Y.O</b><span>北海道大学 総合教育部1年</span></p>
+      </li>
+      <li class="vcard">
+        <p class="vcard-h">「自分の課題をAIを使って解決に導くイベント」</p>
+        <p class="vcard-b"><small>一番印象に残ったこと</small>周りの人がクオリティの高いアプリを開発していたこと。</p>
+        <p class="vcard-conf">AIでものをつくる自信 <b>2</b><span aria-hidden="true">→</span><b class="o">3</b><small>（5段階）</small></p>
+        <p class="vcard-who"><b>K.T</b><span>北海道大学 総合教育部1年</span></p>
+      </li>
+    </ul>
+    <p class="vcap">2026年10月開催の前回大会・参加後アンケートより。回答をそのまま掲載し、お名前はイニシャルにしています。</p>
   </div>
 </section>
 
