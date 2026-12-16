@@ -976,6 +976,8 @@ section[id]{scroll-margin-top:96px}
 #faq .faq .a{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:500;font-size:14.5px;line-height:1.85;color:#444;padding:0 20px 20px 46px}
 #faq .faq .a::before{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:17px;color:#999;line-height:1.6;top:-2px}
 @media (max-width:720px){#faq .faq summary{font-size:15px;padding:16px 46px 16px 16px}#faq .faq .a{padding:0 16px 18px 42px;font-size:14px}#faq .faq .a::before{left:16px}#faq .faq summary::after{right:18px}}
+/* 解決セクション：1つ目の項目がスマホで折り返さないよう、画面幅に合わせて文字を縮める（3項目とも同じサイズ） */
+@media (max-width:720px){.sv-list li b{font-size:min(16px,calc((100vw - 86px) / 19.8))}}
 </style>
 </head>
 <body>
