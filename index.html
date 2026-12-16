@@ -933,8 +933,10 @@ footer{padding-bottom:96px}
 @media (min-width:721px){.partners-sec .partners{grid-template-columns:repeat(2,minmax(0,1fr));max-width:600px}}
 /* メニューからのジャンプ時に見出しが固定ナビに隠れないように */
 section[id]{scroll-margin-top:96px}
-.people-sec .insta-link{align-self:end;justify-self:start;font-size:13px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.people-sec .insta-link{align-self:end;justify-self:start;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#555;text-decoration:none;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+.people-sec .insta-link svg{width:18px;height:18px;flex:none}
 .people-sec .insta-link:hover{color:var(--ink)}
+.people-sec .insta-link:hover span{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -1161,7 +1163,7 @@ section[id]{scroll-margin-top:96px}
           <li><span class="ph">株式会社つなげーと</span> <span class="ph">AIエンジニアチーム</span><span class="ph">マネージャー</span></li>
           <li><span class="ph">北大AIサークルHAC</span> <span class="ph">代表</span></li>
         </ul>
-        <a class="insta-link" href="https://www.instagram.com/hokudai_ai_circle/" target="_blank" rel="noopener">運営サークルのInstagram</a>
+        <a class="insta-link" href="https://www.instagram.com/hokudai_ai_circle/" target="_blank" rel="noopener" aria-label="運営サークルHACのInstagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg><span>@hokudai_ai_circle</span></a>
       </div>
     </div>
 
