@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+JP:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+JP:wght@700;900&display=swap">
 <style>
 /* 型は前回（2026年10月）の AIビギナーズコンテストの LP（https://ai-beginners-contest.pages.dev/）。CSS はそのまま借り、1月版で足した部品は最後にまとめた。 */
 :root{
@@ -805,6 +805,11 @@ footer a{color:#C9D2DA}
 .sv-list li em{font-style:normal;background:linear-gradient(transparent 58%,#FFD27A 58%);padding:0 2px}
 .sv-check{margin-top:0}
 @media (max-width:720px){.sv-list{padding:4px 16px}.sv-list li{gap:12px;padding:14px 0}.sv-list li b{font-size:15px}}
+
+/* 解決の見出し：色は黒1色、普通のゴシック、サイズを控えめに */
+.sv-title{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:clamp(22px,2.6vw,30px);line-height:1.6;letter-spacing:.02em;color:var(--ink)}
+.sv-title .sv-pre{font-weight:700;font-size:clamp(13px,1.4vw,15px);color:var(--muted);margin-bottom:.6em}
+@media (max-width:720px){.sv-title{font-size:clamp(19px,5.4vw,22px)}}
 </style>
 </head>
 <body>
@@ -918,7 +923,7 @@ footer a{color:#C9D2DA}
 <!-- ===== SOLVE ===== -->
 <section class="solve">
   <div class="wrap solve-in">
-    <h3 class="sv-title"><span class="sv-pre">大学生限定・知識ゼロから参加できる</span><span class="b">AIビギナーズコンテスト</span>なら<br><span class="o">解決できます！</span></h3>
+    <h3 class="sv-title"><span class="sv-pre">大学生限定・知識ゼロから参加できる</span><span class="ph">AIビギナーズコンテストなら、</span><span class="ph">解決できます。</span></h3>
     <ul class="sv-list">
       <li><i class="sv-check" aria-hidden="true"></i><b>2日間で、AIアプリを<em>1つ作りきれる</em></b></li>
       <li><i class="sv-check" aria-hidden="true"></i><b>作ったアプリが、就活でも語れる<em>「武器」になる</em></b></li>
