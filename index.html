@@ -1018,6 +1018,18 @@ footer{background:var(--ink);color:#bbb;text-align:left;font-family:"Noto Sans J
 .fo2-ig svg{width:16px;height:16px}
 .fo2-copy{font-size:12px;color:#888;font-weight:400}
 @media (max-width:720px){footer{padding-top:44px}.fo2{gap:24px}.fo2-top{flex-direction:column;gap:20px}.fo2-links{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}.fo2-org{flex-direction:column;gap:12px}.fo2-org div{align-items:flex-start}.fo2-org dt{min-width:4.5em;padding-top:2px}}
+/* 参加者の声：横スクロールのカード */
+.vscroll{max-width:1080px;margin:0 auto;position:relative}
+.vcards{display:flex;gap:16px;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;padding:4px 20px 12px;margin:0 -20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.vcards::-webkit-scrollbar{display:none}
+.vcard{flex:0 0 340px;scroll-snap-align:start}
+.vnav{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.vnav-btn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(17,17,17,.18);background:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.vnav-btn span{width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg);margin-right:3px}
+.vnav-btn[data-dir="-1"] span{transform:rotate(135deg);margin:0 0 0 3px}
+.vnav-btn:disabled{opacity:.35;cursor:default}
+.voice-sec .vcap{margin-top:18px}
+@media (max-width:720px){.vcards{gap:12px;padding:4px 20px 10px}.vcard{flex-basis:82%}.vnav{justify-content:center}}
 </style>
 </head>
 <body>
@@ -1307,7 +1319,9 @@ footer{background:var(--ink);color:#bbb;text-align:left;font-family:"Noto Sans J
     <div class="head">
       <span class="eyebrow">VOICE</span>
       <h2 class="sec-title">参加者の声</h2>
+      <p class="about-lead"><span><span class="ph">文系も理系も、</span><span class="ph">プログラミング未経験も。</span><span class="ph">前回の参加者が、</span><span class="ph">アンケートに書いてくれた言葉です。</span></span></p>
     </div>
+    <div class="vscroll">
     <ul class="vcards">
       <li class="vcard">
         <p class="vcard-h">「楽しみながら自信を持てる」</p>
@@ -1330,6 +1344,8 @@ footer{background:var(--ink);color:#bbb;text-align:left;font-family:"Noto Sans J
         <p class="vcard-who"><b>K.T</b><span>北海道大学 総合教育部1年</span></p>
       </li>
     </ul>
+    <div class="vnav"><button type="button" class="vnav-btn" data-dir="-1" aria-label="前の声へ"><span aria-hidden="true"></span></button><button type="button" class="vnav-btn" data-dir="1" aria-label="次の声へ"><span aria-hidden="true"></span></button></div>
+    </div>
   </div>
 </section>
 
@@ -1441,6 +1457,13 @@ document.querySelectorAll(".js-form-open").forEach(a => { a.href = FORM_URL; });
   if(entry)new IntersectionObserver(function(en){var x=en[en.length-1];e=x.isIntersecting||x.boundingClientRect.top<0;upd();}).observe(entry);
   upd();
 })();
+</script>
+<script>
+(function(){var l=document.querySelector('.vcards');if(!l)return;var bs=document.querySelectorAll('.vnav-btn');
+function step(){var c=l.querySelector('.vcard');return c?c.getBoundingClientRect().width+16:300}
+function upd(){bs[0].disabled=l.scrollLeft<=4;bs[1].disabled=l.scrollLeft+l.clientWidth>=l.scrollWidth-4}
+bs.forEach(function(b){b.addEventListener('click',function(){l.scrollBy({left:step()*(+b.dataset.dir),behavior:'smooth'})})});
+l.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();})();
 </script>
 </body>
 </html>
