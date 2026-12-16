@@ -814,6 +814,16 @@ footer a{color:#C9D2DA}
 /* 2セクション目：全体感が伝わるよう写真エリアを広げる */
 @media (min-width:721px){.moodA{grid-template-columns:1fr 1.6fr}}
 .sv-title .sv-name{color:var(--orange)}
+
+/* 解決の箇条書き：枠なし・アウトラインのチェック＋太字（GeekSalon型） */
+.sv-list{max-width:640px;background:none;border:0;border-radius:0;box-shadow:none;padding:0;gap:22px}
+.sv-list li{align-items:flex-start;gap:12px;padding:0}
+.sv-list li+li{border-top:0}
+.sv-list li b{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:700;font-size:clamp(16px,1.8vw,19px);line-height:1.65;color:#333}
+.sv-list li em{background:none;padding:0}
+.sv-list .sv-check{width:26px;height:26px;margin-top:2px;background:none;border:3px solid var(--orange)}
+.sv-list .sv-check::after{left:7px;top:1px;width:7px;height:13px;border-color:var(--orange);border-width:0 3px 3px 0}
+@media (max-width:720px){.sv-list{gap:18px;padding:0 4px}.sv-list li b{font-size:16px}.sv-list .sv-check{width:24px;height:24px}.sv-list .sv-check::after{left:6px;top:1px;width:6px;height:12px}}
 </style>
 </head>
 <body>
