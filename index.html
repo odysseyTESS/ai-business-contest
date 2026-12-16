@@ -1047,6 +1047,8 @@ footer{background:var(--ink);color:#bbb;text-align:left;font-family:"Noto Sans J
   .hero{margin-top:-7px}
   .nav-menu{max-height:calc(100svh - 96px);overflow-y:auto;overscroll-behavior:contain}
 }
+/* スマホ：バーの出入りで固定要素が置き直されるときの描き直しを軽くする（ぼかし影をなくす） */
+@media (max-width:720px){.nav-in{box-shadow:none}.fixed-cta-btn{box-shadow:none}.fixed-cta{transition:opacity .25s}.fixed-cta.hide{transform:none}}
 </style>
 </head>
 <body>
@@ -1469,7 +1471,7 @@ document.querySelectorAll(".js-form-open").forEach(a => { a.href = FORM_URL; });
   var h=!!hero,e=false;
   function upd(){c.classList.toggle('hide',h||e);}
   if(!('IntersectionObserver' in window)){h=false;upd();return;}
-  if(hero)new IntersectionObserver(function(en){h=en[en.length-1].isIntersecting;upd();},{rootMargin:'-40% 0px 0px 0px'}).observe(hero);
+  if(hero)new IntersectionObserver(function(en){h=en[en.length-1].isIntersecting;upd();},{rootMargin:'-300px 0px 0px 0px'}).observe(hero);
   if(entry)new IntersectionObserver(function(en){var x=en[en.length-1];e=x.isIntersecting||x.boundingClientRect.top<0;upd();}).observe(entry);
   upd();
 })();
