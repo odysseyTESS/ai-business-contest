@@ -977,6 +977,25 @@ section[id]{scroll-margin-top:96px}
 /* 4つの特徴：説明文は小さめ・細め */
 #about .feature-card p{font-size:14px;font-weight:400;line-height:1.9;color:#555}
 @media (max-width:720px){#about .feature-card p{font-size:13px}}
+/* 申し込み（最後のセクション）：全体のトーン（白背景・Noto・黒＋オレンジ・細線カード）に統一 */
+.entry{background:#fff;border-top:0;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+.entry .burst{display:none}
+.entry .entry-in{gap:16px}
+.entry .eyebrow{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:13px;letter-spacing:.18em;color:var(--orange)}
+.entry h2{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:clamp(24px,3.4vw,36px);line-height:1.5;color:var(--ink);-webkit-text-stroke:0;text-shadow:none;margin:0}
+.entry h2 .o{color:var(--orange)}
+.entry-in > p:not(.alt){font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:500;font-size:15px;line-height:1.9;color:#444}
+.entry .steps{margin-top:10px;gap:12px}
+.entry .steps li{background:var(--cream);border:0;border-radius:16px;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:700;font-size:14.5px;color:var(--ink);padding:16px 18px 16px 58px}
+.entry .steps li::before{background:var(--orange);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:14px;width:28px;height:28px;left:16px}
+.entry .form-box{border:1px solid rgba(17,17,17,.12);border-radius:18px;box-shadow:none;background:#fff;margin-top:8px}
+.entry .form-box-h{background:#fff;border-bottom:1px solid rgba(17,17,17,.1);padding:16px 20px}
+.entry .form-box-h b{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:17px;color:var(--ink)}
+.entry .form-box-h span{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:500;font-size:12.5px;color:#777}
+.entry .form-box iframe{background:#fafafa}
+.entry .alt{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:500;font-size:13px;color:#666}
+.entry .alt a{color:#666;text-underline-offset:3px}
+@media (max-width:720px){.entry-in > p:not(.alt){font-size:14px}.entry .steps li{font-size:14px;padding:14px 16px 14px 54px}.entry .steps li::before{left:14px}}
 </style>
 </head>
 <body>
@@ -1316,7 +1335,8 @@ section[id]{scroll-margin-top:96px}
 <section id="entry" class="entry">
   <div class="burst" aria-hidden="true"></div>
   <div class="wrap entry-in">
-    <h2>2日間で、つくりきろう。</h2>
+    <span class="eyebrow">ENTRY</span>
+    <h2>2日間で、<span class="o">つくりきろう。</span></h2>
     <p><span class="ph">締切は2027年1月5日（火）、</span><span class="ph">定員は40名。</span><span class="ph">1人参加・初心者、大歓迎です。</span></p>
     <ol class="steps">
       <li>下のフォームに、名前や大学、メールアドレスなどを入力</li>
