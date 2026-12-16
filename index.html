@@ -963,6 +963,19 @@ section[id]{scroll-margin-top:96px}
 .vcard-who{margin:auto 0 0;padding-top:14px;border-top:1px solid rgba(17,17,17,.08);display:flex;align-items:baseline;gap:10px;font-size:13px;color:#666;font-weight:500}
 .vcard-who b{font-weight:900;font-size:14px;color:var(--ink)}
 @media (max-width:720px){.vcards{grid-template-columns:1fr;gap:12px}.vcard{padding:20px 18px 16px}.vcard-h{font-size:16px}}
+/* FAQ：全体のトーン（Noto・黒＋オレンジ・細線カード）に統一 */
+#faq{background:var(--cream);border-top:0;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+#faq .sec-title{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:clamp(22px,2.6vw,30px);line-height:1.6;color:var(--ink);-webkit-text-stroke:0;text-shadow:none}
+#faq .eyebrow{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:13px;letter-spacing:.18em;color:var(--orange)}
+#faq .faq{gap:12px}
+#faq .faq details{background:#fff;border:1px solid rgba(17,17,17,.12);border-radius:16px;box-shadow:none}
+#faq .faq summary{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:700;font-size:16px;line-height:1.6;color:var(--ink);padding:18px 52px 18px 20px;align-items:baseline}
+#faq .faq summary::before{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:17px;color:var(--orange)}
+#faq .faq summary::after{content:"";right:22px;width:10px;height:10px;border-right:2px solid #999;border-bottom:2px solid #999;transform:translateY(-70%) rotate(45deg);transition:transform .2s;font-size:0}
+#faq .faq details[open] summary::after{content:"";transform:translateY(-30%) rotate(-135deg)}
+#faq .faq .a{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:500;font-size:14.5px;line-height:1.85;color:#444;padding:0 20px 20px 46px}
+#faq .faq .a::before{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:17px;color:#999;line-height:1.6;top:-2px}
+@media (max-width:720px){#faq .faq summary{font-size:15px;padding:16px 46px 16px 16px}#faq .faq .a{padding:0 16px 18px 42px;font-size:14px}#faq .faq .a::before{left:16px}#faq .faq summary::after{right:18px}}
 </style>
 </head>
 <body>
