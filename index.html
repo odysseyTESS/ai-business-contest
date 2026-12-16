@@ -48,10 +48,7 @@ p{margin:0}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
 /* ---------- header ---------- */
-.nav{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:50;padding:12px 16px 0;transform:translateY(-130%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .25s,visibility 0s .45s}
-/* 1セクション目（MV）では隠し、掲示板セクションに来たらひょこっと出す */
-.nav.show{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .25s,visibility 0s}
-html{scroll-padding-top:84px}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding:12px 16px 0}
 .nav-in{max-width:1080px;margin:0 auto;background:var(--paper);border:3px solid var(--ink);border-radius:999px;box-shadow:0 8px 24px rgba(17,17,17,.12);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 22px}
 .nav-logo{font-family:var(--display);font-size:15px;text-decoration:none;white-space:nowrap}
 .nav-logo span{color:var(--orange)}
@@ -69,8 +66,8 @@ html{scroll-padding-top:84px}
 @media (max-width:720px){.nav-links{display:none}.nav-in{justify-content:space-between;padding-left:16px}.nav-logo{font-size:13px}}
 
 /* ---------- hero ---------- */
-.hero{background:#F6E7C8 radial-gradient(rgba(17,17,17,.06) 1px,transparent 1.4px) 0 0/14px 14px;position:relative;overflow:hidden;padding:120px 0 84px;border-bottom:var(--line)}
-@media (max-width:720px){.hero{min-height:100vh;min-height:100svh;padding:96px 0 40px;display:flex;flex-direction:column;justify-content:center}}
+.hero{background:#F6E7C8 radial-gradient(rgba(17,17,17,.06) 1px,transparent 1.4px) 0 0/14px 14px;position:relative;overflow:hidden;margin-top:-72px;padding:120px 0 84px;border-bottom:var(--line)}
+@media (max-width:720px){.hero{margin-top:-81px;min-height:100vh;min-height:100svh;padding:96px 0 40px;display:flex;flex-direction:column;justify-content:center}}
 .burst{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,255,255,.28) 0 4deg,transparent 4deg 12deg);pointer-events:none;animation:spin 120s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* 文化祭の準備風：写真の壁＋ガーランド */
@@ -333,7 +330,6 @@ footer b{color:var(--paper);font-family:var(--display);font-weight:400;font-size
 .hero-target{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;color:var(--ink);font-weight:900;font-size:clamp(14px,2.2vw,18px);background:var(--paper);border:3px solid var(--ink);border-radius:10px;padding:6px 18px;box-shadow:0 4px 0 var(--ink);transform:rotate(-1.5deg)}
 .hero-target b{font-weight:900;color:var(--orange)}
 .hero-target b::after{content:"｜";color:var(--ink);margin-left:10px;font-weight:400}
-.hero-target b:last-child::after{content:none}
 .hero-benefits{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;align-items:center}
 .hero-benefits li{display:flex;align-items:center;gap:8px;font-weight:900;font-size:clamp(15px,2.3vw,21px);line-height:1.5}
 .hero-benefits li i{flex:none;width:22px;height:22px;position:relative}
@@ -345,13 +341,8 @@ footer b{color:var(--paper);font-family:var(--display);font-weight:400;font-size
 .hero-stats div{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.85);border:2.5px solid var(--ink);border-radius:14px;padding:6px 14px}
 .hero-stats b{font-family:var(--display);font-weight:400;font-size:28px;color:var(--orange);line-height:1}
 .hero-stats span{font-size:12px;font-weight:900;line-height:1.3;text-align:left}
-.hero-cta{display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:18px}
-.hero-cta .btn{position:relative}
-/* 「3分で」の吹き出しロゴ（ボタン文字の左上に斜めにのせる） */
-.min3{position:absolute;left:4px;top:-30px;transform:rotate(-12deg);display:flex;pointer-events:none}
-.min3 b{position:relative;font-family:var(--display);font-weight:400;font-size:15px;line-height:1;color:var(--orange);background:var(--paper);border:3px solid var(--ink);border-radius:999px;padding:6px 11px 5px;box-shadow:0 3px 0 var(--ink)}
-.min3 b strong{font-weight:400;font-size:1.35em;color:var(--ink);margin-right:1px}
-.min3 b::after{content:"";position:absolute;left:58%;bottom:-11px;width:12px;height:12px;background:var(--paper);border:solid var(--ink);border-width:0 3px 3px 0;transform:skewX(28deg) rotate(45deg)}
+.hero-cta{display:flex;flex-direction:column;align-items:center;gap:4px}
+.hero-cta small{font-weight:500;font-size:10px;opacity:.7;letter-spacing:.02em}
 @media (max-width:720px){.hero-target{flex-wrap:nowrap;white-space:nowrap;gap:4px;font-size:clamp(11px,3.4vw,15px);padding:5px 12px;border-width:2.5px}.hero-target b::after{margin-left:4px}.hero-benefits{align-items:flex-start;width:fit-content;max-width:100%;margin-inline:auto}.hero-benefits li{align-items:flex-start;text-align:left;font-size:clamp(13px,3.8vw,15px)}.hero-benefits li i{margin-top:3px}.hero-benefits li{gap:6px}.hero-stats b{font-size:24px}}
 /* ---------- assure (worries) ---------- */
 .assure{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:900px}
@@ -782,26 +773,26 @@ footer a{color:#C9D2DA}
     <figure class="pol p8"><img src="photos/ev-8953.jpg" alt="" loading="eager" decoding="async"></figure>
   </div>
   <div class="bunting" aria-hidden="true"></div>
-  <template id="saved-ai-logos"><!-- MVの浮かぶAIロゴ（2026-12-16 一旦非表示。戻すときは template を div aria-hidden="true" に戻す） -->
+  <div aria-hidden="true">
     <span class="logo-badge lg-5" title="Claude"><span class="sr">Claude</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></svg></span>
     <span class="logo-badge lg-6" title="ChatGPT"><span class="sr">ChatGPT</span><svg aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg></span>
     <span class="logo-badge lg-3" title="Gemini"><span class="sr">Gemini</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-0-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-1-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-2-_R_0_)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-0-_R_0_" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-1-_R_0_" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-2-_R_0_" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></svg></span>
     <span class="logo-badge lg-4" title="NotebookLM"><span class="sr">NotebookLM</span><svg aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.999 3.14C5.372 3.14 0 8.588 0 15.312v5.828h2.212v-.58c0-2.728 2.178-4.938 4.866-4.938 2.688 0 4.866 2.21 4.866 4.937v.581h2.212v-.58c0-3.967-3.17-7.18-7.078-7.18a6.966 6.966 0 00-4.086 1.318C4.2 12.262 6.687 10.59 9.56 10.59c4.057 0 7.347 3.338 7.347 7.453v3.097h2.212v-3.097c0-5.355-4.28-9.698-9.56-9.698a9.438 9.438 0 00-6.217 2.332C4.984 7.528 8.244 5.383 12 5.383c5.406 0 9.788 4.446 9.788 9.93v5.827H24v-5.828C23.999 8.588 18.627 3.14 11.999 3.14z"></path></svg></span>
     <span class="logo-badge lg-1" title="Grok"><span class="sr">Grok</span><svg aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"></path></svg></span>
     <span class="logo-badge lg-2" title="Genspark"><span class="sr">Genspark</span><img src="data:image/png;base64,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" alt=""></span>
-  </template>
+  </div>
   <div class="wrap hero-in">
-    <p class="hero-target"><b>AI初心者限定</b></p>
+    <p class="hero-target"><b>大学生限定</b><span>プログラミング知識ゼロから参加できる</span></p>
     <h1 class="logo"><span class="ai">AI</span>ビギナーズ<small>コンテスト</small></h1>
     <ul class="hero-benefits">
-      <li><i aria-hidden="true"></i><span>2日間で、AIアプリを<em>つくりきる</em></span></li>
+      <li><i aria-hidden="true"></i><span>2日間で、AIオリジナルアプリを<em>つくりきる</em></span></li>
       <li><i aria-hidden="true"></i><span>初対面の仲間と、<em>文化祭前夜みたいな熱い2日間</em></span></li>
     </ul>
     <div class="date-card">
       <div><span class="y">2027</span><span class="d">1/8<em>FRI</em> — 1/9<em>SAT</em></span></div>
       <div class="place">会場：ジョブキタビル 8階<small>札幌市中央区南1条西6丁目20-1</small></div>
     </div>
-    <div class="hero-cta"><a class="btn orange" href="#entry"><span class="min3" aria-hidden="true"><b><strong>3</strong>分で</b></span>参加を申し込む →</a></div>
+    <div class="hero-cta"><a class="btn orange" href="#entry">参加を申し込む →</a><small>申し込みは3分で完了</small></div>
   </div>
 </div>
 
@@ -1170,13 +1161,6 @@ footer a{color:#C9D2DA}
 // 申し込みフォームのURL。「別の画面で開く」リンクの行き先になる。
 const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe-xO9NvyVWrNtfy6qi5fJKTttvycmb65ervME0A-jKE9D7Hw/viewform";
 document.querySelectorAll(".js-form-open").forEach(a => { a.href = FORM_URL; });
-// ナビ：掲示板セクション（.mood-sec）の上端が画面の上まで来たら出す
-(function(){
-  var nav=document.querySelector('.nav'),mark=document.querySelector('.mood-sec');
-  if(!nav||!mark)return;
-  function upd(){nav.classList.toggle('show',mark.getBoundingClientRect().top<=100);}
-  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
-})();
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('.scene-tab'));
   tabs.forEach(function(t){t.addEventListener('click',function(){
