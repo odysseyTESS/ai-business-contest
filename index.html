@@ -871,6 +871,28 @@ footer a{color:#C9D2DA}
   #about .feature:nth-child(even) .feature-ph{order:0}
   #about .feature-card p{font-size:14px}
 }
+
+/* ナビ：申し込むボタン → ハンバーガー */
+.nav-burger{flex:none;margin-left:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0}
+.nav-burger span{display:block;width:18px;height:2px;border-radius:1px;background:#fff;transition:transform .2s,opacity .2s}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-menu{max-width:1080px;margin:8px auto 0;background:#fff;border-radius:18px;box-shadow:0 12px 30px rgba(17,17,17,.16);padding:8px 20px 18px;display:flex;flex-direction:column;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+.nav-menu[hidden]{display:none}
+.nav-menu a{text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;padding:14px 4px;border-bottom:1px solid rgba(17,17,17,.08)}
+.nav-menu a.nav-menu-cta{border:0;margin-top:12px;text-align:center;background:var(--orange);color:#fff;border-radius:999px;padding:14px}
+@media (min-width:721px){.nav{position:sticky}.nav-menu{position:absolute;right:max(16px,calc((100% - 1080px)/2));width:320px}}
+@media (max-width:720px){.nav-burger{width:40px;height:40px}}
+/* 画面下の固定申し込みボタン */
+.fixed-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none;transition:transform .3s,opacity .3s}
+.fixed-cta.hide{transform:translateY(110%);opacity:0;pointer-events:none}
+.fixed-cta-btn{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:1px;width:100%;max-width:420px;text-decoration:none;background:var(--orange);color:#fff;border-radius:999px;padding:9px 20px 11px;box-shadow:0 8px 20px rgba(255,112,30,.35);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+.fixed-cta-btn small{font-size:11.5px;font-weight:700;opacity:.95;line-height:1.3}
+.fixed-cta-btn small b{font-size:1.25em;color:#FFE7A8;margin:0 1px}
+.fixed-cta-btn span{font-size:17px;font-weight:900;line-height:1.35}
+.fixed-cta-btn:hover{filter:brightness(1.05)}
+footer{padding-bottom:96px}
 </style>
 </head>
 <body>
@@ -880,8 +902,11 @@ footer a{color:#C9D2DA}
     <nav class="nav-links" aria-label="ページ内リンク">
       <a href="#about">特徴</a><a href="#price">参加費</a><a href="#faq">よくある質問</a>
     </nav>
-    <a class="btn sm orange" href="#entry">申し込む</a>
+    <button class="nav-burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
   </div>
+  <nav class="nav-menu" id="nav-menu" aria-label="メニュー" hidden>
+    <a href="#about">特徴</a><a href="#price">参加費・開催概要</a><a href="#faq">よくある質問</a><a class="nav-menu-cta" href="#entry">参加を申し込む →</a>
+  </nav>
 </header>
 
 <main id="top">
@@ -1225,6 +1250,11 @@ footer a{color:#C9D2DA}
   </div>
 </footer>
 
+<!-- 画面下に固定の申し込みボタン（申し込みセクションが見えている間は隠す） -->
+<div class="fixed-cta" aria-hidden="false">
+  <a class="fixed-cta-btn" href="#entry"><small>申し込みは<b>3分</b>で完了</small><span>参加を申し込む →</span></a>
+</div>
+
 <script>
 // 申し込みフォームのURL。「別の画面で開く」リンクの行き先になる。
 const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe-xO9NvyVWrNtfy6qi5fJKTttvycmb65ervME0A-jKE9D7Hw/viewform";
@@ -1243,6 +1273,28 @@ document.querySelectorAll(".js-form-open").forEach(a => { a.href = FORM_URL; });
       if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)i=dots.length-1;
       [].forEach.call(dots,function(d,j){d.className=j===i?'on':''});});
   });
+})();
+</script>
+<script>
+// ハンバーガーメニュー
+(function(){
+  var b=document.querySelector('.nav-burger'),m=document.getElementById('nav-menu');
+  if(!b||!m)return;
+  function set(o){b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');m.hidden=!o;}
+  b.addEventListener('click',function(){set(m.hidden);});
+  m.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+})();
+// 固定の申し込みボタン：最初の画面と申し込みセクションが見えている間は隠す
+(function(){
+  var c=document.querySelector('.fixed-cta'),hero=document.querySelector('.hero'),entry=document.getElementById('entry');
+  if(!c)return;
+  function upd(){
+    var h=hero?hero.getBoundingClientRect().bottom>innerHeight*0.4:false;
+    var e=entry?entry.getBoundingClientRect().top<innerHeight:false;
+    c.classList.toggle('hide',h||e);
+  }
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 })();
 </script>
 </body>
